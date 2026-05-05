@@ -1,0 +1,48 @@
+export type PageId = 'global' | 'intelligence' | 'conflict' | 'systems';
+
+export const PAGE_PANELS: Record<PageId, string[]> = {
+  global: [
+    'cii',
+    'strategic-risk',
+    'strategic-posture',
+    'insights',
+    'live-news',
+    'latest-brief',
+    'breaking-alerts',
+    'polymarket',
+  ],
+  intelligence: [
+    'gdelt-tensions',
+    'telegram-intel',
+    'polymarket',
+    'forecast',
+    'daily-market-brief',
+    'market-implications',
+    'cross-source-signals',
+    'monitors',
+    'geo-hubs',
+    'tech-hubs',
+  ],
+  conflict: [
+    'military-correlation',
+    'escalation-correlation',
+    'ucdp-events',
+    'conflict-events',
+    'protests',
+    'iran-attacks',
+    'oref-sirens',
+  ],
+  systems: [
+    'internet-disruptions',
+    'outages',
+    'cable-ops',
+    'cable-health',
+    'natural-events',
+    'usgs-earthquakes',
+    'weather-alerts',
+    'disease-outbreaks',
+    'satellite-fires',
+    'displacement',
+    'climate-anomalies',
+  ],
+};

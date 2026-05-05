@@ -1,0 +1,174 @@
+.crisis-risk-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.crisis-risk-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.crisis-risk-modal {
+  width: 90%;
+  max-width: 600px;
+  background: #0d1626;
+  border: 1px solid rgba(255, 68, 68, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 0 50px rgba(255, 68, 68, 0.2);
+  overflow: hidden;
+  transform: scale(0.9) translateY(20px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.crisis-risk-overlay.open .crisis-risk-modal {
+  transform: scale(1) translateY(0);
+}
+
+.crisis-modal-header {
+  padding: 16px 20px;
+  background: rgba(255, 68, 68, 0.1);
+  border-bottom: 1px solid rgba(255, 68, 68, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.crisis-badge {
+  color: #ff4444;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.crisis-close {
+  background: none;
+  border: none;
+  color: #8899a6;
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.crisis-modal-body {
+  padding: 24px;
+}
+
+.crisis-event-summary h2 {
+  margin: 0 0 16px 0;
+  color: white;
+  font-size: 24px;
+}
+
+.crisis-stats {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 32px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+}
+
+.crisis-stat label {
+  display: block;
+  font-size: 11px;
+  color: #8899a6;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.crisis-stat span {
+  font-weight: 600;
+  color: white;
+  font-size: 16px;
+}
+
+.crisis-analysis-section {
+  margin-bottom: 32px;
+}
+
+.crisis-analysis-section h3 {
+  color: #8899a6;
+  font-size: 14px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.crisis-risk-meter {
+  height: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.meter-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ff8844, #ff4444);
+}
+
+.meter-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 11px;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.crisis-analysis-text {
+  color: #b0bac5;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.crisis-nearby-impact h3 {
+  color: #8899a6;
+  font-size: 14px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.nearby-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nearby-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.nearby-region {
+  color: white;
+}
+
+.risk-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.risk-high { background: rgba(255, 68, 68, 0.2); color: #ff4444; }
+.risk-med { background: rgba(255, 136, 68, 0.2); color: #ff8844; }
+.risk-low { background: rgba(68, 255, 136, 0.2); color: #44ff88; }
