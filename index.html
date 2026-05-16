@@ -1,262 +1,567 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https: http://localhost:5173 ws: wss: blob: data: https://abacus.worldmonitor.app https://*.ingest.sentry.io https://*.ingest.us.sentry.io; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'sha256-LnMFPWZxTgVOr2VYwIh9mhQ3l/l3+a3SfNOLERnuHfY=' 'sha256-4Z2xtr1B9QQugoojE/nbpOViG+8l2B7CZVlKgC78AeQ=' 'sha256-903UI9my1I7mqHoiVeZSc56yd50YoRJTB2269QqL76w=' 'sha256-EytE6o1N8rwzpVFMrF+WvBZr2y5UhFLw79o1/4VqS0s=' 'wasm-unsafe-eval' https://www.youtube.com https://static.cloudflareinsights.com https://vercel.live https://challenges.cloudflare.com https://abacus.worldmonitor.app https://*.clerk.accounts.dev https://*.dodopayments.com https://js.stripe.com; worker-src 'self' blob:; font-src 'self' data: https:; media-src 'self' data: blob: https: http://127.0.0.1:* http://localhost:*; frame-src 'self' http://127.0.0.1:* http://localhost:* https://worldmonitor.app https://tech.worldmonitor.app https://finance.worldmonitor.app https://commodity.worldmonitor.app https://happy.worldmonitor.app https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://webcams.windy.com https://challenges.cloudflare.com https://vercel.live https://*.vercel.app https://*.clerk.accounts.dev https://*.dodopayments.com https://pay.google.com https://hooks.stripe.com https://js.stripe.com;" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCA — Global Crisis Analysis Dashboard</title>
+  <meta name="title" content="GCA — Global Crisis Analysis Dashboard" />
+  <meta name="description" content="Operational-grade real-time global intelligence dashboard aggregating conflicts, military movements, markets, infrastructure, and geopolitical data." />
+  <meta name="keywords" content="GCA, AI intelligence, global intelligence, geopolitical dashboard, world news, market data, conflict zones, real-time monitoring" />
+  <meta name="author" content="GCA Intelligence" />
+  <meta name="theme-color" content="#040608" />
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="globe-section.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/globe.gl@2.35.1/dist/globe.gl.min.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
 
-    <!-- Primary Meta Tags -->
-    <title>GLOBAL CRISIS INTELLIGENCE DASHBOARD (GCID)</title>
-    <meta name="title" content="GLOBAL CRISIS INTELLIGENCE DASHBOARD (GCID)" />
-    <meta name="description" content="Real-time AI-powered global crisis intelligence platform. News, weather, and disaster data classified by severity." />
-    <meta name="keywords" content="AI intelligence, AI-powered dashboard, global intelligence, geopolitical dashboard, world news, market data, military bases, nuclear facilities, undersea cables, conflict zones, real-time monitoring, situation awareness, OSINT, flight tracking, AIS ships, earthquake monitor, protest tracker, power outages, oil prices, government spending, polymarket predictions" />
-    <meta name="author" content="Elie Habib" />
-    <meta name="theme-color" content="#0a0f0a" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.worldmonitor.app/" />
-    <link rel="alternate" hreflang="x-default" href="https://www.worldmonitor.app/" />
-    <link rel="alternate" hreflang="en" href="https://www.worldmonitor.app/" />
-    <link rel="alternate" hreflang="ar" href="https://www.worldmonitor.app/?lang=ar" />
-    <link rel="alternate" hreflang="bg" href="https://www.worldmonitor.app/?lang=bg" />
-    <link rel="alternate" hreflang="cs" href="https://www.worldmonitor.app/?lang=cs" />
-    <link rel="alternate" hreflang="de" href="https://www.worldmonitor.app/?lang=de" />
-    <link rel="alternate" hreflang="el" href="https://www.worldmonitor.app/?lang=el" />
-    <link rel="alternate" hreflang="es" href="https://www.worldmonitor.app/?lang=es" />
-    <link rel="alternate" hreflang="fr" href="https://www.worldmonitor.app/?lang=fr" />
-    <link rel="alternate" hreflang="it" href="https://www.worldmonitor.app/?lang=it" />
-    <link rel="alternate" hreflang="ja" href="https://www.worldmonitor.app/?lang=ja" />
-    <link rel="alternate" hreflang="ko" href="https://www.worldmonitor.app/?lang=ko" />
-    <link rel="alternate" hreflang="nl" href="https://www.worldmonitor.app/?lang=nl" />
-    <link rel="alternate" hreflang="pl" href="https://www.worldmonitor.app/?lang=pl" />
-    <link rel="alternate" hreflang="pt" href="https://www.worldmonitor.app/?lang=pt" />
-    <link rel="alternate" hreflang="ro" href="https://www.worldmonitor.app/?lang=ro" />
-    <link rel="alternate" hreflang="ru" href="https://www.worldmonitor.app/?lang=ru" />
-    <link rel="alternate" hreflang="sv" href="https://www.worldmonitor.app/?lang=sv" />
-    <link rel="alternate" hreflang="th" href="https://www.worldmonitor.app/?lang=th" />
-    <link rel="alternate" hreflang="tr" href="https://www.worldmonitor.app/?lang=tr" />
-    <link rel="alternate" hreflang="vi" href="https://www.worldmonitor.app/?lang=vi" />
-    <link rel="alternate" hreflang="zh" href="https://www.worldmonitor.app/?lang=zh" />
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo"><span>GCA</span></div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" data-view="overview" id="nav-overview" title="Global Overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    </div>
+    <div class="nav-item" data-view="crisis" id="nav-crisis" title="Crisis Monitor">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    </div>
+    <div class="nav-item" data-view="markets" id="nav-markets" title="Markets">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+    </div>
+    <div class="nav-item" data-view="ai" id="nav-ai" title="AI Analyst">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12L2.69 6.5a10 10 0 0 0 9.31 15.5V12z"/></svg>
+    </div>
+    <div class="nav-item" data-view="analytics" id="nav-analytics" title="Analytics">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </div>
+    <div class="nav-item" data-view="livenews" id="nav-livenews" title="Live News">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="ticker-label">SIGINT</div>
+    <div class="status-dot green" title="System Online"></div>
+  </div>
+</aside>
 
-    <!-- Additional Search Discovery -->
-    <meta name="application-name" content="GCID" />
-    <meta name="subject" content="AI-Powered Global Crisis Intelligence and Situation Awareness" />
-    <meta name="classification" content="Crisis Intelligence Dashboard, OSINT Tool, Intelligence Synthesis" />
-    <meta name="coverage" content="Worldwide" />
-    <meta name="distribution" content="Global" />
-    <meta name="rating" content="General" />
+<!-- ===== TOPBAR ===== -->
+<header class="topbar" id="topbar">
+  <div class="topbar-left">
+    <div class="topbar-brand">GCA <span style="font-weight:300;opacity:0.6">Intelligence</span></div>
+    <div class="topbar-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search intelligence feeds..." id="search-input">
+    </div>
+  </div>
+  <div class="topbar-center">
+    <div class="status-indicator"><div class="dot green"></div><span>Data Feeds</span></div>
+    <div class="status-indicator"><div class="dot green"></div><span>API</span></div>
+    <div class="status-indicator"><div class="dot amber"></div><span>Satellites</span></div>
+    <div class="threat-level-badge" id="threat-badge">THREAT: ELEVATED</div>
+  </div>
+  <div class="topbar-right">
+    <div class="topbar-clock" id="clock">--:--:-- UTC</div>
+    <div class="topbar-notif" id="notif-bell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="notif-badge" id="notif-count">7</span>
+    </div>
+  </div>
+</header>
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://gcid.live/" />
-    <meta property="og:title" content="GLOBAL CRISIS ANALYSIS - Real-Time Intelligence Dashboard" />
-    <meta property="og:description" content="Operational-grade global crisis intelligence platform. Conflicts, markets, military, and infrastructure monitoring in one unified view." />
-    <meta property="og:image" content="/favico/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="GLOBAL CRISIS ANALYSIS — real-time intelligence dashboard" />
-    <meta property="og:site_name" content="GLOBAL CRISIS ANALYSIS" />
-    <meta property="og:locale" content="en_US" />
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-content" id="main-content">
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://gcid.live/" />
-    <meta name="twitter:title" content="GLOBAL CRISIS ANALYSIS - Real-Time Intelligence Dashboard" />
-    <meta name="twitter:description" content="Operational-grade global crisis intelligence platform. Conflicts, markets, military, and infrastructure monitoring in one unified view." />
-    <meta name="twitter:image" content="/favico/og-image.png" />
-    <meta name="twitter:site" content="@gcid_intel" />
-    <meta name="twitter:creator" content="@gcid_intel" />
-
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "GLOBAL CRISIS ANALYSIS",
-      "alternateName": ["GCID", "Global Crisis Intelligence Dashboard"],
-      "url": "https://gcid.live/",
-      "description": "Operational-grade real-time global intelligence dashboard aggregating conflicts, military movements, markets, infrastructure, and geopolitical data.",
-      "applicationCategory": "SecurityApplication",
-      "operatingSystem": "Web, Windows, macOS, Linux",
-      "offers": [
-        { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Standard Operational Access", "description": "Full dashboard access" }
-      ],
-      "featureList": [
-        "Real-time conflict tracking",
-        "Military flight monitoring",
-        "Maritime AIS ship tracking",
-        "Critical infrastructure mapping",
-        "AI-powered intelligence synthesis",
-        "Country Instability Index (CII) scoring"
-      ],
-      "screenshot": "/favico/og-image.png"
-    }
-    </script>
-
-    <!-- Favicons -->
-    <link rel="icon" type="image/x-icon" href="/favico/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favico/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favico/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/favico/apple-touch-icon.png" />
-
-
-    <!-- Theme: Enforce Dark Premium -->
-    <script>(function(){document.documentElement.dataset.theme='dark';document.documentElement.classList.add('no-transition');})()</script>
-
-    <!-- Critical CSS: inline skeleton visible before JS boots -->
-    <style>
-      /* ---------- skeleton shell (dark default) ---------- */
-      .skeleton-shell{display:flex;flex-direction:column;height:100vh;background:#0a0a0a;font-family:'SF Mono','Monaco','Cascadia Code','Fira Code','DejaVu Sans Mono','Liberation Mono',monospace;overflow:hidden}
-      .skeleton-header{display:flex;align-items:center;justify-content:space-between;height:40px;padding:8px 16px;background:#141414;border-bottom:1px solid #2a2a2a;flex-shrink:0}
-      .skeleton-header-left{display:flex;align-items:center;gap:12px}
-      .skeleton-header-right{display:flex;align-items:center;gap:12px}
-      .skeleton-pill{height:24px;border-radius:4px;background:#1e1e1e}
-      .skeleton-dot{width:8px;height:8px;border-radius:50%;background:#0f5040}
-      .skeleton-main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:#0a0a0a}
-      .skeleton-map{height:50vh;min-height:200px;border:1px solid #2a2a2a;background:#020a08;display:flex;flex-direction:column;flex-shrink:0}
-      .skeleton-map-bar{height:32px;display:flex;align-items:center;padding:0 12px;background:#141414;border-bottom:1px solid #2a2a2a}
-      .skeleton-map-body{flex:1;position:relative;overflow:hidden}
-      .skeleton-map-body::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,#0a2a20 0%,#020a08 100%);opacity:.5}
-      .skeleton-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px;padding:4px;align-content:start}
-      .skeleton-panel{height:320px;background:#141414;border:1px solid #2a2a2a;border-radius:0;display:flex;flex-direction:column}
-      .skeleton-panel-header{height:36px;display:flex;align-items:center;padding:0 12px;border-bottom:1px solid #1a1a1a}
-      .skeleton-panel-body{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px}
-      .skeleton-line{height:14px;border-radius:4px;background:linear-gradient(90deg,rgba(255,255,255,.05) 25%,rgba(255,255,255,.1) 50%,rgba(255,255,255,.05) 75%);background-size:200% 100%;animation:skel-shimmer 1.5s infinite}
-      .skeleton-line.w75{width:75%}.skeleton-line.w60{width:60%}.skeleton-line.w50{width:50%}.skeleton-line.w85{width:85%}.skeleton-line.w40{width:40%}
-
-      @keyframes skel-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-
-      /* ---------- skeleton shell (light theme) ---------- */
-      [data-theme="light"] .skeleton-shell{background:#f8f9fa}
-      [data-theme="light"] .skeleton-header{background:#fff;border-bottom-color:#d4d4d4}
-      [data-theme="light"] .skeleton-pill{background:#f0f0f0}
-      [data-theme="light"] .skeleton-dot{background:#16a34a}
-      [data-theme="light"] .skeleton-main{background:#f8f9fa}
-      [data-theme="light"] .skeleton-map{border-color:#d4d4d4;background:#e8f0f8}
-      [data-theme="light"] .skeleton-map-bar{background:#fff;border-bottom-color:#d4d4d4}
-      [data-theme="light"] .skeleton-map-body::after{background:radial-gradient(ellipse 60% 50% at 50% 50%,#b0c8d8 0%,#e8f0f8 100%)}
-      [data-theme="light"] .skeleton-panel{background:#fff;border-color:#d4d4d4}
-      [data-theme="light"] .skeleton-panel-header{border-bottom-color:#e8e8e8}
-      [data-theme="light"] .skeleton-line{background:linear-gradient(90deg,rgba(0,0,0,.04) 25%,rgba(0,0,0,.08) 50%,rgba(0,0,0,.04) 75%);background-size:200% 100%;animation:skel-shimmer 1.5s infinite}
-
-      /* ---------- skeleton shell (happy variant — light) ---------- */
-      [data-variant="happy"] .skeleton-shell{background:#FAFAF5;font-family:'Nunito',system-ui,sans-serif}
-      [data-variant="happy"] .skeleton-header{background:#FFFFFF;border-bottom-color:#DDD9CF}
-      [data-variant="happy"] .skeleton-pill{background:#F2EFE8;border-radius:8px}
-      [data-variant="happy"] .skeleton-dot{background:#6B8F5E}
-      [data-variant="happy"] .skeleton-main{background:#FAFAF5}
-      [data-variant="happy"] .skeleton-map{border-color:#DDD9CF;background:#D4E6EC;border-radius:14px}
-      [data-variant="happy"] .skeleton-map-bar{background:#FFFFFF;border-bottom-color:#DDD9CF}
-      [data-variant="happy"] .skeleton-map-body::after{background:radial-gradient(ellipse 60% 50% at 50% 50%,#B9CDA8 0%,#D4E6EC 100%);opacity:.3}
-      [data-variant="happy"] .skeleton-panel{background:#FFFFFF;border-color:#DDD9CF;border-radius:14px}
-      [data-variant="happy"] .skeleton-panel-header{border-bottom-color:#EBE8E0}
-      [data-variant="happy"] .skeleton-line{background:linear-gradient(90deg,rgba(107,143,94,.06) 25%,rgba(107,143,94,.12) 50%,rgba(107,143,94,.06) 75%);background-size:200% 100%;animation:skel-shimmer 1.5s infinite}
-
-      /* ---------- skeleton shell (happy variant — dark) ---------- */
-      [data-variant="happy"][data-theme="dark"] .skeleton-shell{background:#1A2332}
-      [data-variant="happy"][data-theme="dark"] .skeleton-header{background:#222E3E;border-bottom-color:#344050}
-      [data-variant="happy"][data-theme="dark"] .skeleton-pill{background:#2A3848}
-      [data-variant="happy"][data-theme="dark"] .skeleton-dot{background:#8BAF7A}
-      [data-variant="happy"][data-theme="dark"] .skeleton-main{background:#1A2332}
-      [data-variant="happy"][data-theme="dark"] .skeleton-map{border-color:#344050;background:#16202E}
-      [data-variant="happy"][data-theme="dark"] .skeleton-map-bar{background:#222E3E;border-bottom-color:#344050}
-      [data-variant="happy"][data-theme="dark"] .skeleton-map-body::after{background:radial-gradient(ellipse 60% 50% at 50% 50%,#2D4035 0%,#16202E 100%);opacity:.3}
-      [data-variant="happy"][data-theme="dark"] .skeleton-panel{background:#222E3E;border-color:#344050}
-      [data-variant="happy"][data-theme="dark"] .skeleton-panel-header{border-bottom-color:#283545}
-      [data-variant="happy"][data-theme="dark"] .skeleton-line{background:linear-gradient(90deg,rgba(139,175,122,.05) 25%,rgba(139,175,122,.10) 50%,rgba(139,175,122,.05) 75%);background-size:200% 100%;animation:skel-shimmer 1.5s infinite}
-    </style>
-
-    <!-- Preconnect: map tiles + assets -->
-    <link rel="preconnect" href="https://maps.worldmonitor.app" crossorigin>
-    <link rel="dns-prefetch" href="https://protomaps.github.io">
-
-    <!-- Google Fonts (Nunito for happy variant, Tajawal for Arabic) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Tajawal:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">World Monitor - Real-Time Global Intelligence Dashboard</h1>
-    <div id="app">
-      <!-- Pre-render skeleton: visible instantly, replaced when JS calls renderLayout() -->
-      <div class="skeleton-shell" aria-hidden="true">
-        <div class="skeleton-header">
-          <div class="skeleton-header-left">
-            <div class="skeleton-pill" style="width:120px"></div>
-            <div class="skeleton-pill" style="width:72px"></div>
-            <div class="skeleton-dot"></div>
+  <!-- ========== GLOBAL OVERVIEW ========== -->
+  <section class="dashboard-view active" id="view-overview">
+    <div class="view-header">
+      <div>
+        <div class="view-title"><span class="title-icon">◆</span> Global Overview</div>
+        <div class="view-subtitle">Real-time worldwide intelligence synthesis</div>
+      </div>
+    </div>
+    <div class="kpi-row" id="kpi-overview">
+      <div class="kpi-card">
+        <div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div>
+        <div class="kpi-content"><span class="kpi-label">Active Crises</span><span class="kpi-value" data-target="47">0</span><span class="kpi-trend up">▲ 3 from yesterday</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="kpi-content"><span class="kpi-label">Threat Level</span><span class="kpi-value" data-target="7.4" data-decimals="1">0</span><span class="kpi-trend up">▲ 0.3 elevated</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="kpi-content"><span class="kpi-label">Conflict Zones</span><span class="kpi-value" data-target="23">0</span><span class="kpi-trend neutral">— stable</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="kpi-content"><span class="kpi-label">Displaced (M)</span><span class="kpi-value" data-target="114.2" data-decimals="1">0</span><span class="kpi-trend up">▲ 2.1M this month</span></div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="kpi-content"><span class="kpi-label">Active Sanctions</span><span class="kpi-value" data-target="892">0</span><span class="kpi-trend up">▲ 14 new</span></div>
+      </div>
+    </div>
+    <!-- ===== PREMIUM GLOBE SECTION ===== -->
+    <div style="margin-bottom:var(--gap); border-radius:var(--radius); overflow:hidden; border:1px solid var(--border-default); height:65vh; min-height:480px; position:relative; box-shadow: 0 4px 30px rgba(0,0,0,0.4);">
+      <section class="globe-section" id="globe-section-container" style="min-height:100%;height:100%;">
+        <div class="gs-corner tl"></div><div class="gs-corner tr"></div><div class="gs-corner bl"></div><div class="gs-corner br"></div>
+        <div class="gs-vignette"></div>
+        <div class="gs-header">
+          <div class="gs-header-left">
+            <div class="gs-title-row">
+              <div class="gs-title-icon">🌐</div>
+              <h2 class="gs-title" style="font-size:16px;">Global Threat Monitor</h2>
+            </div>
+            <div class="gs-subtitle">Real-time geopolitical crisis intelligence ● 26 active hotspots</div>
           </div>
-          <div class="skeleton-header-right">
-            <div class="skeleton-pill" style="width:80px"></div>
-            <div class="skeleton-pill" style="width:28px;height:28px"></div>
-            <div class="skeleton-pill" style="width:64px"></div>
+          <div class="gs-header-right">
+            <div class="gs-classification">TS // SCI // NOFORN</div>
+            <div class="gs-live-badge"><div class="gs-live-dot"></div>LIVE DATA FEED</div>
           </div>
         </div>
-        <div class="skeleton-main">
-          <div class="skeleton-map">
-            <div class="skeleton-map-bar">
-              <div class="skeleton-pill" style="width:48px;height:16px"></div>
-            </div>
-            <div class="skeleton-map-body"></div>
+        <div class="gs-stats-panel" style="top:80px">
+          <div class="gs-stat-card"><span class="gs-stat-label">Conflicts</span><span class="gs-stat-number red" data-target="7">0</span></div>
+          <div class="gs-stat-card"><span class="gs-stat-label">Economic</span><span class="gs-stat-number orange" data-target="6">0</span></div>
+          <div class="gs-stat-card"><span class="gs-stat-label">Climate</span><span class="gs-stat-number yellow" data-target="6">0</span></div>
+          <div class="gs-stat-card"><span class="gs-stat-label">Cyber</span><span class="gs-stat-number cyan" data-target="5">0</span></div>
+        </div>
+        <div class="gs-legend-panel">
+          <div class="gs-legend-title">Classification</div>
+          <div class="gs-legend-item" data-type="war"><div class="gs-legend-dot war"></div><span class="gs-legend-text">War</span></div>
+          <div class="gs-legend-item" data-type="economic"><div class="gs-legend-dot economic"></div><span class="gs-legend-text">Economic</span></div>
+          <div class="gs-legend-item" data-type="climate"><div class="gs-legend-dot climate"></div><span class="gs-legend-text">Climate</span></div>
+          <div class="gs-legend-item" data-type="cyber"><div class="gs-legend-dot cyber"></div><span class="gs-legend-text">Cyber</span></div>
+        </div>
+        <div class="gs-globe-wrap"><div id="globe-mount"></div></div>
+        <div id="globe-section-tooltip"></div>
+        <div class="gs-bottom-bar">
+          <div class="gs-coords">GCA SIGINT v4.2.1 // CLASSIFIED</div>
+          <div class="gs-zoom-hint">SCROLL TO ZOOM ● DRAG TO ROTATE</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="content-row">
+      <div style="flex:1; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border-default); height:50vh; min-height:400px; position:relative; background:var(--bg-secondary);">
+        <div class="gs-header" style="position:absolute; top:0; left:0; right:0; z-index:10; background:rgba(10,14,20,0.7); backdrop-filter:blur(10px); border-bottom:1px solid var(--border-subtle); padding:10px 20px;">
+          <div class="gs-title-row">
+            <div class="gs-title-icon">🗺</div>
+            <h2 class="gs-title" style="font-size:14px; margin:0;">2D Strategic Map</h2>
           </div>
-          <div class="skeleton-grid">
-            <div class="skeleton-panel"><div class="skeleton-panel-header"><div class="skeleton-pill" style="width:80px;height:14px"></div></div><div class="skeleton-panel-body"><div class="skeleton-line w85"></div><div class="skeleton-line w75"></div><div class="skeleton-line w60"></div><div class="skeleton-line"></div><div class="skeleton-line w50"></div><div class="skeleton-line w75"></div></div></div>
-            <div class="skeleton-panel"><div class="skeleton-panel-header"><div class="skeleton-pill" style="width:64px;height:14px"></div></div><div class="skeleton-panel-body"><div class="skeleton-line w75"></div><div class="skeleton-line"></div><div class="skeleton-line w60"></div><div class="skeleton-line w85"></div><div class="skeleton-line w40"></div><div class="skeleton-line w75"></div></div></div>
-            <div class="skeleton-panel"><div class="skeleton-panel-header"><div class="skeleton-pill" style="width:96px;height:14px"></div></div><div class="skeleton-panel-body"><div class="skeleton-line"></div><div class="skeleton-line w60"></div><div class="skeleton-line w85"></div><div class="skeleton-line w50"></div><div class="skeleton-line w75"></div><div class="skeleton-line w40"></div></div></div>
-            <div class="skeleton-panel"><div class="skeleton-panel-header"><div class="skeleton-pill" style="width:72px;height:14px"></div></div><div class="skeleton-panel-body"><div class="skeleton-line w60"></div><div class="skeleton-line w85"></div><div class="skeleton-line w75"></div><div class="skeleton-line"></div><div class="skeleton-line w50"></div><div class="skeleton-line w60"></div></div></div>
-            <div class="skeleton-panel"><div class="skeleton-panel-header"><div class="skeleton-pill" style="width:88px;height:14px"></div></div><div class="skeleton-panel-body"><div class="skeleton-line w85"></div><div class="skeleton-line w50"></div><div class="skeleton-line w75"></div><div class="skeleton-line w60"></div><div class="skeleton-line"></div><div class="skeleton-line w40"></div></div></div>
-            <div class="skeleton-panel"><div class="skeleton-panel-header"><div class="skeleton-pill" style="width:56px;height:14px"></div></div><div class="skeleton-panel-body"><div class="skeleton-line w75"></div><div class="skeleton-line w60"></div><div class="skeleton-line"></div><div class="skeleton-line w85"></div><div class="skeleton-line w50"></div><div class="skeleton-line w75"></div></div></div>
-          </div>
+        </div>
+        <div id="map-2d-container" style="width:100%; height:100%;"></div>
+        <div class="gs-bottom-bar" style="position:absolute; bottom:0; left:0; right:0; padding:8px 20px; background:rgba(10,14,20,0.7); font-size:10px; color:var(--text-muted); font-family:var(--font-mono);">
+          TACTICAL OVERLAY ALPHA-1 // REAL-TIME COORDINATES
         </div>
       </div>
     </div>
-    <aside id="country-deep-dive-panel" class="country-deep-dive" aria-label="Country Intelligence" aria-hidden="true">
-      <div class="country-deep-dive-shell">
-        <button id="deep-dive-close" class="panel-close" aria-label="Close">×</button>
-        <div id="deep-dive-content" class="panel-content"></div>
+
+    <div class="content-row">
+      <div class="content-main-col">
+        <div class="glass-panel">
+          <div class="panel-header"><span class="panel-title">📉 Market Intelligence</span></div>
+          <div class="panel-body"><div class="chart-wrap" style="height:280px"><canvas id="chart-market-overview"></canvas></div></div>
+        </div>
       </div>
-    </aside>
-    <noscript>
-      <div style="max-width:800px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;color:#e5e5e5;background:#0a0a0a;">
-        <h1>GLOBAL CRISIS INTELLIGENCE DASHBOARD (GCID)</h1>
-        <p>Real-time AI-powered global crisis intelligence platform. News, weather, and disaster data classified by severity.</p>
-        <h2>Features</h2>
-        <ul>
-          <li>Real-time conflict tracking (ACLED, UCDP)</li>
-          <li>Military ADS-B flight monitoring</li>
-          <li>Maritime AIS ship tracking and dark vessel detection</li>
-          <li>Stock market, commodity, and crypto tracking</li>
-          <li>AI-powered intelligence synthesis and daily briefs</li>
-          <li>Country Instability Index (CII) scoring</li>
-          <li>435+ curated RSS news feeds, 45 map layers</li>
-          <li>21 language support</li>
-        </ul>
+      <div class="content-aside-col">
+        <div class="glass-panel">
+          <div class="panel-header"><span class="panel-title">⚡ Live Alert Feed</span><span style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono)">LIVE</span></div>
+          <div class="panel-body alert-feed" id="alert-feed"></div>
+        </div>
       </div>
-    </noscript>
-    <!-- Force-clear stale service worker if module scripts 404 (post-deploy cache mismatch) -->
-    <script>
-    (function(){
-      if(!('serviceWorker' in navigator))return;
-      var key='wm-sw-nuke';
-      if(sessionStorage.getItem(key))return;
-      window.addEventListener('error',function(e){
-        var u=e.target&&(e.target.src||e.target.href)||'';
-        if(u&&/\/assets\//.test(u)){
-          sessionStorage.setItem(key,'1');
-          navigator.serviceWorker.getRegistrations().then(function(regs){
-            var p=regs.map(function(r){return r.unregister()});
-            Promise.all(p).then(function(){
-              if(caches&&caches.keys){
-                caches.keys().then(function(ks){
-                  return Promise.all(ks.map(function(k){return caches.delete(k)}));
-                }).then(function(){location.reload()});
-              }else{location.reload()}
-            });
-          });
-        }
-      },true);
-    })()
-    </script>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+    </div>
+
+    <!-- NEW: Crisis Deep Dive Section -->
+    <div class="view-header" style="margin-top: 40px;">
+      <div>
+        <div class="view-title"><span class="title-icon" style="color:var(--danger)">☣</span> Crisis Deep Dive: UA & PS</div>
+        <div class="view-subtitle">Detailed strategic analysis of primary conflict zones</div>
+      </div>
+    </div>
+    <div class="content-row">
+      <div class="glass-panel" style="flex:1">
+        <div class="panel-header">
+          <span class="panel-title">Strategic Analysis: Ukraine</span>
+          <span class="status-indicator"><div class="dot red"></div>CRITICAL</span>
+        </div>
+        <div class="panel-body">
+          <div class="analysis-grid">
+            <div class="analysis-stat-box">
+              <span class="label">Military Tension</span>
+              <span class="value red">92%</span>
+            </div>
+            <div class="analysis-stat-box">
+              <span class="label">Supply Chain Risk</span>
+              <span class="value amber">74%</span>
+            </div>
+          </div>
+          <p class="analysis-text">Active offensive operations detected in the eastern sector. Logistics chokepoints show 12% increased congestion. High probability of regional escalation within 72 hours.</p>
+          <div class="chart-wrap" style="height:150px"><canvas id="chart-ua-deep"></canvas></div>
+        </div>
+      </div>
+      <div class="glass-panel" style="flex:1">
+        <div class="panel-header">
+          <span class="panel-title">Strategic Analysis: Palestine</span>
+          <span class="status-indicator"><div class="dot red"></div>CRITICAL</span>
+        </div>
+        <div class="panel-body">
+          <div class="analysis-grid">
+            <div class="analysis-stat-box">
+              <span class="label">Humanitarian Index</span>
+              <span class="value red">96%</span>
+            </div>
+            <div class="analysis-stat-box">
+              <span class="label">Regional Stability</span>
+              <span class="value amber">22%</span>
+            </div>
+          </div>
+          <p class="analysis-text">Severe resource depletion in the Gaza sector. Surveillance assets report 85% infrastructure degradation. High volatility in neighboring maritime corridors.</p>
+          <div class="chart-wrap" style="height:150px"><canvas id="chart-ps-deep"></canvas></div>
+        </div>
+      </div>
+    </div>
+    <div class="content-row">
+      <div class="glass-panel" style="flex:1">
+        <div class="panel-header"><span class="panel-title">Threat Assessment</span></div>
+        <div class="panel-body"><div class="chart-wrap"><canvas id="chart-threat"></canvas></div></div>
+      </div>
+      <div class="glass-panel" style="flex:1">
+        <div class="panel-header"><span class="panel-title">Regional Hotspots</span></div>
+        <div class="panel-body"><div class="chart-wrap"><canvas id="chart-regions"></canvas></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CRISIS MONITOR ========== -->
+  <section class="dashboard-view" id="view-crisis">
+    <div class="view-header">
+      <div>
+        <div class="view-title"><span class="title-icon" style="color:var(--danger)">▲</span> Crisis Monitor</div>
+        <div class="view-subtitle">Active conflict tracking and severity analysis</div>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div><div class="kpi-content"><span class="kpi-label">Critical</span><span class="kpi-value" data-target="8">0</span><span class="kpi-trend up">▲ 2</span></div></div>
+      <div class="kpi-card"><div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div><div class="kpi-content"><span class="kpi-label">High</span><span class="kpi-value" data-target="15">0</span><span class="kpi-trend up">▲ 1</span></div></div>
+      <div class="kpi-card"><div class="kpi-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="kpi-content"><span class="kpi-label">Medium</span><span class="kpi-value" data-target="24">0</span><span class="kpi-trend neutral">—</span></div></div>
+      <div class="kpi-card"><div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div><div class="kpi-content"><span class="kpi-label">Resolved (30d)</span><span class="kpi-value" data-target="12">0</span><span class="kpi-trend down">▼ improving</span></div></div>
+    </div>
+    <div class="content-row">
+      <div class="glass-panel content-main-col">
+        <div class="panel-header"><span class="panel-title">Active Crises</span></div>
+        <div class="panel-body" id="crisis-list" style="max-height:380px;overflow-y:auto"></div>
+      </div>
+      <div class="glass-panel content-aside-col">
+        <div class="panel-header"><span class="panel-title">Severity Distribution</span></div>
+        <div class="panel-body"><div class="chart-wrap"><canvas id="chart-severity"></canvas></div></div>
+      </div>
+    </div>
+    <div class="content-row">
+      <div class="glass-panel" style="flex:1">
+        <div class="panel-header"><span class="panel-title">Crisis Timeline (30 Days)</span></div>
+        <div class="panel-body"><div class="chart-wrap"><canvas id="chart-crisis-timeline"></canvas></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MARKETS ========== -->
+  <section class="dashboard-view" id="view-markets">
+    <div class="view-header">
+      <div>
+        <div class="view-title"><span class="title-icon" style="color:var(--success)">◆</span> Markets</div>
+        <div class="view-subtitle">Global financial markets &amp; commodity tracking</div>
+      </div>
+    </div>
+    <div class="kpi-row" id="market-indices">
+      <div class="market-card"><div class="market-name">S&P 500</div><div class="market-value" id="sp500-val">5,218.47</div><div class="market-change positive" id="sp500-chg">+0.42%</div></div>
+      <div class="market-card"><div class="market-name">NASDAQ</div><div class="market-value" id="nasdaq-val">16,340.21</div><div class="market-change positive" id="nasdaq-chg">+0.68%</div></div>
+      <div class="market-card"><div class="market-name">DOW JONES</div><div class="market-value" id="dow-val">39,127.80</div><div class="market-change negative" id="dow-chg">-0.13%</div></div>
+      <div class="market-card"><div class="market-name">FTSE 100</div><div class="market-value" id="ftse-val">8,247.15</div><div class="market-change positive" id="ftse-chg">+0.21%</div></div>
+      <div class="market-card"><div class="market-name">NIKKEI 225</div><div class="market-value" id="nikkei-val">38,902.50</div><div class="market-change negative" id="nikkei-chg">-0.35%</div></div>
+    </div>
+    <div class="content-row">
+      <div class="glass-panel" style="flex:2">
+        <div class="panel-header"><span class="panel-title">Market Performance</span></div>
+        <div class="panel-body"><div class="chart-wrap" style="height:320px"><canvas id="chart-market-main"></canvas></div></div>
+      </div>
+      <div class="glass-panel" style="flex:1">
+        <div class="panel-header"><span class="panel-title">Sector Performance</span></div>
+        <div class="panel-body"><div class="chart-wrap" style="height:320px"><canvas id="chart-sectors"></canvas></div></div>
+      </div>
+    </div>
+    <div class="content-row">
+      <div class="glass-panel" style="flex:1">
+        <div class="panel-header"><span class="panel-title">Commodities</span></div>
+        <div class="panel-body"><div class="chart-wrap"><canvas id="chart-commodities"></canvas></div></div>
+      </div>
+      <div class="glass-panel" style="flex:1">
+        <div class="panel-header"><span class="panel-title">Currency Pairs</span></div>
+        <div class="panel-body">
+          <table class="data-table" id="currency-table">
+            <thead><tr><th>Pair</th><th>Rate</th><th>Change</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AI ANALYST ========== -->
+  <section class="dashboard-view" id="view-ai">
+    <div class="view-header">
+      <div>
+        <div class="view-title"><span class="title-icon" style="color:var(--accent)">◈</span> AI Analyst</div>
+        <div class="view-subtitle">Intelligence synthesis &amp; predictive analysis</div>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><div class="kpi-content"><span class="kpi-label">Intel Briefs</span><span class="kpi-value" data-target="156">0</span><span class="kpi-trend neutral">Today</span></div></div>
+      <div class="kpi-card"><div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div class="kpi-content"><span class="kpi-label">Sources Analyzed</span><span class="kpi-value" data-target="2847">0</span><span class="kpi-trend up">▲ 340</span></div></div>
+      <div class="kpi-card"><div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="kpi-content"><span class="kpi-label">Accuracy (7d)</span><span class="kpi-value" data-target="94.2" data-decimals="1">0</span><span class="kpi-trend neutral">%</span></div></div>
+    </div>
+    <div class="ai-view-grid">
+      <div class="glass-panel">
+        <div class="panel-header"><span class="panel-title">🤖 GCA AI Assistant</span></div>
+        <div class="chat-panel">
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-msg ai"><span class="msg-label">GCA ANALYST</span>Systems online. I have access to 30+ intelligence feeds across geopolitics, military, markets, climate and cyber domains. How can I assist your analysis?</div>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask about global threats, markets, regions...">
+            <button class="chat-send-btn" id="chat-send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="ai-side-col">
+        <div class="glass-panel">
+          <div class="panel-header"><span class="panel-title">Threat Matrix</span></div>
+          <div class="panel-body">
+            <div class="threat-matrix" id="threat-matrix"></div>
+          </div>
+        </div>
+        <div class="glass-panel">
+          <div class="panel-header"><span class="panel-title">Risk Assessment</span></div>
+          <div class="panel-body"><div class="chart-wrap" style="height:220px"><canvas id="chart-risk"></canvas></div></div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div id="globe-tooltip" class="globe-tooltip"></div>
+
+  <!-- ========== ANALYTICS ========== -->
+  <section class="dashboard-view" id="view-analytics">
+    <div class="view-header">
+      <div>
+        <div class="view-title"><span class="title-icon">◆</span> Analytics</div>
+        <div class="view-subtitle">Statistical analysis &amp; system performance</div>
+      </div>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div><div class="kpi-content"><span class="kpi-label">Data Points</span><span class="kpi-value" data-target="1247832">0</span><span class="kpi-trend up">▲ 24hr</span></div></div>
+      <div class="kpi-card"><div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="kpi-content"><span class="kpi-label">Uptime</span><span class="kpi-value" data-target="99.97" data-decimals="2">0</span><span class="kpi-trend neutral">%</span></div></div>
+      <div class="kpi-card"><div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="kpi-content"><span class="kpi-label">Avg Latency</span><span class="kpi-value" data-target="142">0</span><span class="kpi-trend down">ms ▼ 12ms</span></div></div>
+      <div class="kpi-card"><div class="kpi-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="kpi-content"><span class="kpi-label">Feeds Active</span><span class="kpi-value" data-target="34">0</span><span class="kpi-trend neutral">of 36</span></div></div>
+    </div>
+    <div class="content-row">
+      <div class="glass-panel" style="flex:1">
+        <div class="panel-header"><span class="panel-title">Event Frequency (30d)</span></div>
+        <div class="panel-body"><div class="chart-wrap"><canvas id="chart-event-freq"></canvas></div></div>
+      </div>
+      <div class="glass-panel" style="flex:1">
+        <div class="panel-header"><span class="panel-title">Source Distribution</span></div>
+        <div class="panel-body"><div class="chart-wrap"><canvas id="chart-source-dist"></canvas></div></div>
+      </div>
+    </div>
+    <div class="content-row">
+      <div class="glass-panel" style="flex:1">
+        <div class="panel-header"><span class="panel-title">Data Feed Health</span></div>
+        <div class="panel-body" id="feed-health-grid"></div>
+      </div>
+      <div class="glass-panel" style="flex:1">
+        <div class="panel-header"><span class="panel-title">Processing Pipeline</span></div>
+        <div class="panel-body"><div class="chart-wrap"><canvas id="chart-pipeline"></canvas></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LIVE NEWS ========== -->
+  <section class="dashboard-view" id="view-livenews">
+    <div class="view-header">
+      <div>
+        <div class="view-title"><span class="title-icon" style="color:var(--danger)">▶</span> Live News Channels</div>
+        <div class="view-subtitle">10 global broadcast feeds — real-time 24/7 coverage</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="status-indicator"><div class="dot red" style="animation:pulse-dot 1s ease-in-out infinite"></div><span style="color:var(--danger);font-weight:600">LIVE</span></div>
+      </div>
+    </div>
+    <div class="live-news-grid" id="live-news-grid">
+
+      <!-- NBC News -->
+      <div class="glass-panel live-channel-card">
+        <div class="channel-header">
+          <span class="channel-badge" style="background:rgba(204,0,0,0.2);color:#cc0000;border-color:rgba(204,0,0,0.4)">NBC</span>
+          <span class="channel-name">NBC News</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="channel-frame">
+          <iframe src="https://www.youtube.com/embed/LursjGYTsic?autoplay=1&mute=1&controls=0&modestbranding=1" title="NBC Live" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- Sky News -->
+      <div class="glass-panel live-channel-card">
+        <div class="channel-header">
+          <span class="channel-badge" style="background:rgba(0,90,200,0.2);color:#005ac8;border-color:rgba(0,90,200,0.4)">SKY</span>
+          <span class="channel-name">Sky News</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="channel-frame">
+          <iframe src="https://www.youtube.com/embed/JANOG1UYo8Y?autoplay=1&mute=1&controls=0&modestbranding=1" title="Sky News Live" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- Al Jazeera -->
+      <div class="glass-panel live-channel-card">
+        <div class="channel-header">
+          <span class="channel-badge" style="background:rgba(0,110,184,0.2);color:#006eb8;border-color:rgba(0,110,184,0.4)">AJE</span>
+          <span class="channel-name">Al Jazeera English</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="channel-frame">
+          <iframe src="https://www.youtube.com/embed/gCNeDWCI0vo?autoplay=1&mute=1&controls=0&modestbranding=1" title="Al Jazeera Live" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- DW News -->
+      <div class="glass-panel live-channel-card">
+        <div class="channel-header">
+          <span class="channel-badge" style="background:rgba(0,0,0,0.4);color:#e0e0e0;border-color:rgba(180,180,180,0.3)">DW</span>
+          <span class="channel-name">DW News</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="channel-frame">
+          <iframe src="https://www.youtube.com/embed/LuKwFajn37U?autoplay=1&mute=1&controls=0&modestbranding=1" title="DW News Live" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- France 24 -->
+      <div class="glass-panel live-channel-card">
+        <div class="channel-header">
+          <span class="channel-badge" style="background:rgba(0,100,160,0.2);color:#0064a0;border-color:rgba(0,100,160,0.4)">F24</span>
+          <span class="channel-name">France 24 English</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="channel-frame">
+          <iframe src="https://www.youtube.com/embed/Ap-UM1O9RBU?autoplay=1&mute=1&controls=0&modestbranding=1" title="France 24 Live" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- NBC News (Alternate) -->
+      <div class="glass-panel live-channel-card">
+        <div class="channel-header">
+          <span class="channel-badge" style="background:rgba(204,0,0,0.2);color:#cc0000;border-color:rgba(204,0,0,0.4)">NBC+</span>
+          <span class="channel-name">NBC News Global</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="channel-frame">
+          <iframe src="https://www.youtube.com/embed/LursjGYTsic?autoplay=1&mute=1&controls=0&modestbranding=1" title="NBC Live 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- Sky News (Alternate) -->
+      <div class="glass-panel live-channel-card">
+        <div class="channel-header">
+          <span class="channel-badge" style="background:rgba(0,90,200,0.2);color:#005ac8;border-color:rgba(0,90,200,0.4)">SKY+</span>
+          <span class="channel-name">Sky News Europe</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="channel-frame">
+          <iframe src="https://www.youtube.com/embed/JANOG1UYo8Y?autoplay=1&mute=1&controls=0&modestbranding=1" title="Sky News Live 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- Al Jazeera (Alternate) -->
+      <div class="glass-panel live-channel-card">
+        <div class="channel-header">
+          <span class="channel-badge" style="background:rgba(0,110,184,0.2);color:#006eb8;border-color:rgba(0,110,184,0.4)">AJE+</span>
+          <span class="channel-name">Al Jazeera Asia</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="channel-frame">
+          <iframe src="https://www.youtube.com/embed/gCNeDWCI0vo?autoplay=1&mute=1&controls=0&modestbranding=1" title="Al Jazeera Live 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- DW News (Alternate) -->
+      <div class="glass-panel live-channel-card">
+        <div class="channel-header">
+          <span class="channel-badge" style="background:rgba(0,0,0,0.4);color:#e0e0e0;border-color:rgba(180,180,180,0.3)">DW+</span>
+          <span class="channel-name">DW News Africa</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="channel-frame">
+          <iframe src="https://www.youtube.com/embed/LuKwFajn37U?autoplay=1&mute=1&controls=0&modestbranding=1" title="DW News Live 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- France 24 (Alternate) -->
+      <div class="glass-panel live-channel-card">
+        <div class="channel-header">
+          <span class="channel-badge" style="background:rgba(0,100,160,0.2);color:#0064a0;border-color:rgba(0,100,160,0.4)">F24+</span>
+          <span class="channel-name">France 24 Paris</span>
+          <span class="live-dot"></span>
+        </div>
+        <div class="channel-frame">
+          <iframe src="https://www.youtube.com/embed/Ap-UM1O9RBU?autoplay=1&mute=1&controls=0&modestbranding=1" title="France 24 Live 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<div class="nd-overlay" id="news-overlay"></div>
+<div class="news-detail-panel" id="news-detail-panel">
+  <div class="nd-header">
+    <div class="nd-title-wrap">
+      <div class="nd-country" id="nd-country">Ukraine</div>
+      <div class="nd-status" id="nd-status">Active Conflict Zone</div>
+    </div>
+    <button class="nd-close" id="nd-close" title="Close Panel">✕</button>
+  </div>
+  <div class="nd-body">
+    <div class="nd-video-section">
+      <div class="nd-section-label">Live Broadcast</div>
+      <div class="nd-video-frame">
+        <iframe id="nd-video-iframe" src="" title="Live News" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="nd-news-section">
+      <div class="nd-section-label">Intelligence Briefs</div>
+      <div class="nd-news-list" id="nd-news-list">
+        <!-- News items will be injected here -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="charts.js"></script>
+<script src="globe-section.js"></script>
+<script src="map-2d.js"></script>
+<script src="app.js"></script>
+<script>
+  // Initialize the premium globe section after DOM ready
+  document.addEventListener('DOMContentLoaded', () => {
+    // Small delay to ensure globe container has layout dimensions
+    setTimeout(() => initGlobeSection(), 300);
+  });
+</script>
+</body>
 </html>

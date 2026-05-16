@@ -51,6 +51,29 @@ function gradientFill(ctx, color1, color2) {
 
 // ===== OVERVIEW CHARTS =====
 function initOverviewCharts() {
+  // Market Intelligence - Line
+  const hours = [];
+  for (let i = 0; i < 24; i++) hours.push(`${String(i).padStart(2,'0')}:00`);
+  makeChart('chart-market-overview', {
+    type: 'line',
+    data: {
+      labels: hours,
+      datasets: [{
+        label: 'Market Index',
+        data: genData(24, 5180, 5260, 'up'),
+        borderColor: '#00e5ff', borderWidth: 2, tension: 0.3, pointRadius: 0,
+        fill: { target: 'origin', above: 'rgba(0,229,255,0.06)' }
+      }]
+    },
+    options: {
+      scales: {
+        x: { display: false },
+        y: { grid: { color: chartDefaults.gridColor }, border: { color: 'transparent' } }
+      },
+      plugins: { legend: { display: false } }
+    }
+  });
+
   // Threat Assessment - Radar
   makeChart('chart-threat', {
     type: 'radar',
@@ -112,6 +135,45 @@ function initOverviewCharts() {
       plugins: { legend: { display: false } }
     }
   });
+
+  // Ukraine Deep Dive - Line
+  makeChart('chart-ua-deep', {
+    type: 'line',
+    data: {
+      labels: genLabels(12, 'H-'),
+      datasets: [{
+        label: 'Tension',
+        data: genData(12, 85, 95, 'up'),
+        borderColor: '#ff2d55', borderWidth: 2, tension: 0.4, pointRadius: 0, fill: true,
+        backgroundColor: 'rgba(255,45,85,0.1)'
+      }]
+    },
+    options: {
+      scales: { x: { display: false }, y: { display: false } },
+      plugins: { legend: { display: false } },
+      maintainAspectRatio: false
+    }
+  });
+
+  // Palestine Deep Dive - Line
+  makeChart('chart-ps-deep', {
+    type: 'line',
+    data: {
+      labels: genLabels(12, 'H-'),
+      datasets: [{
+        label: 'Instability',
+        data: genData(12, 90, 98, 'up'),
+        borderColor: '#ff2d55', borderWidth: 2, tension: 0.4, pointRadius: 0, fill: true,
+        backgroundColor: 'rgba(255,45,85,0.1)'
+      }]
+    },
+    options: {
+      scales: { x: { display: false }, y: { display: false } },
+      plugins: { legend: { display: false } },
+      maintainAspectRatio: false
+    }
+  }
+);
 }
 
 // ===== CRISIS CHARTS =====

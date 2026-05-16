@@ -5,6 +5,30 @@ let activeView = 'overview';
 const chartsMap = {};
 let globeInited = false;
 
+// Dummy News Database
+const NEWS_DATABASE = {
+  'Ukraine': [
+    { time: '10 MIN AGO', headline: 'Heavy artillery exchanges reported near Donetsk', source: 'Reuters' },
+    { time: '1 HR AGO', headline: 'Logistics corridor vulnerability analysis — NATO briefing', source: 'AP News' },
+    { time: '3 HR AGO', headline: 'Digital blackout affects 14 border municipalities', source: 'SIGINT Hub' }
+  ],
+  'Palestine': [
+    { time: '15 MIN AGO', headline: 'Humanitarian convoy entry delayed at Rafah', source: 'Al Jazeera' },
+    { time: '2 HR AGO', headline: 'Water desalination capacity drops to critical levels', source: 'WHO' },
+    { time: '4 HR AGO', headline: 'Satellite imagery confirms further residential sector degradation', source: 'GEOINT' }
+  ],
+  'United States': [
+    { time: '20 MIN AGO', headline: 'Infrastructure security protocol updated for energy grid', source: 'CISA' },
+    { time: '1 HR AGO', headline: 'Financial sector cyber resilience testing results released', source: 'Bloomberg' },
+    { time: '5 HR AGO', headline: 'Legislative push for increased strategic reserve funding', source: 'NBC News' }
+  ],
+  'default': [
+    { time: '5 MIN AGO', headline: 'Global trade volume shows 0.8% contraction in Q2', source: 'WTO' },
+    { time: '20 MIN AGO', headline: 'New malware strain identified targeting port logistics', source: 'CyberWatch' },
+    { time: '1 HR AGO', headline: 'Unusual seismic activity detected in South Pacific', source: 'USGS' }
+  ]
+};
+
 // Crisis data
 const CRISES = [
   { name: 'Eastern Ukraine Conflict', region: 'Europe', severity: 'critical', lat: 48.3, lng: 35.0, casualties: '14,200+', status: 'Escalating' },
@@ -37,10 +61,61 @@ const ALERTS = [
 ];
 
 const AI_RESPONSES = {
-  'threat': "**Current Global Threat Assessment**\n\nThe global threat index stands at 7.4/10 (ELEVATED). Key drivers:\n\n• **Geopolitical**: Eastern Europe and Middle East conflicts creating cascade instability\n• **Cyber**: State-sponsored attacks on critical infrastructure up 340% YoY\n• **Economic**: Sovereign debt stress in 14 emerging markets\n• **Climate**: Extreme weather events displacing 2.1M additional people this quarter\n\nRecommendation: Maintain heightened monitoring on NATO eastern flank and Indo-Pacific maritime corridors.",
-  'europe': "**European Theater Analysis**\n\nCurrent risk level: HIGH (8.1/10)\n\n• Ukraine conflict entering attritional phase with increased drone warfare\n• Baltic states reporting elevated Russian naval activity\n• EU energy security improved but winter reserves at 78% capacity\n• Moldovan destabilization attempts detected via information operations\n\nKey watch: Upcoming NATO summit decisions on forward deployment.",
-  'market': "**Market-Crisis Correlation Analysis**\n\nCurrent correlations detected:\n\n• Defense sector ETFs up 12.3% — correlated with escalation events\n• Energy commodities showing 0.87 correlation with Middle East tension index\n• VIX elevated at 22.4, suggesting institutional hedging activity\n• Emerging market bond spreads widening — capital flight indicators active\n\nConclusion: Markets pricing in sustained geopolitical premium. Recommend monitoring CNY/USD and Brent crude as leading indicators.",
-  'default': "**Intelligence Summary**\n\nI've analyzed 2,847 data points across 30+ feeds in the last 24 hours. Key findings:\n\n• 3 new crisis escalation events detected\n• 47 active crises globally (8 critical, 15 high, 24 medium)\n• Military movement anomalies in 4 regions\n• Cyber threat indicators elevated across 12 nation-states\n\nWould you like me to drill down into any specific region, domain, or threat vector?"
+  'threat': `**GCA Strategic Threat Assessment — [CLASSIFIED]**
+<br>Global Threat Index: **7.8/10** (CRITICAL)
+<br>
+<br>**Primary Vectors:**
+<br>• **Geopolitical**: 14% increase in troop movements near NATO Eastern Flank.
+<br>• **Cyber**: Targeted zero-day exploits detected in APAC semiconductor hubs.
+<br>• **Maritime**: 8 'Dark Vessels' identified near the Suwalki Gap.
+<br>
+<br>**Analytical Insight**: Escalation probability in the Baltic sector has shifted to 74% within a 120-hour window. Defense readiness should be elevated to Stage 2.`,
+
+  'europe': `**European Theater Intelligence Brief**
+<br>Risk Rating: **8.5/10** (HIGH)
+<br>
+<br>**Key Dynamics:**
+<br>• **Ukraine**: Offensive momentum remains contested. Logistical chokepoints in the north are under heavy surveillance.
+<br>• **Energy**: European gas futures show 12% volatility increase following reported subsea cable anomalies.
+<br>• **Defense**: Re-armament cycles across the EU are reaching peak capacity. 
+<br>
+<br>**Strategic Warning**: High-frequency SIGINT indicates unusual command structure activity in the Western Military District.`,
+
+  'market': `**Global Market Intelligence & Risk Correlation**
+<br>Conflict-Volatility Correlation: **0.92** (Extreme)
+<br>
+<br>**Market Indicators:**
+<br>• **Energy**: Brent Crude geopolitical premium remains at $14.50.
+<br>• **Defense Equities**: Sector-wide capital inflows are up 22% month-over-month.
+<br>• **Commodities**: Wheat and Neon supply chains are at critical risk levels due to regional instability.
+<br>
+<br>**Investment Posture**: Strategic rotation into defense, energy, and secure supply chain logistics is recommended.`,
+
+  'crisis': `**Active Global Crisis Synthesis**
+<br>Total Active Hotspots: **47**
+<br>
+<br>**Severity Metrics:**
+<br>• **CRITICAL**: 8 (UA, PS, SD, MM, YE, CD, SO, AR)
+<br>• **HIGH**: 15
+<br>• **MEDIUM**: 24
+<br>
+<br>**Latest Intelligence**: 
+<br>A sudden escalation in the Sahel region is driving a mass migration event. Predictive modeling indicates 68% risk of spillover into neighboring littoral states.`,
+
+  'default': `**GCA Systems Online — Analytical Core Engaged**
+<br>Synthesizing 3,200+ data points across 36 intelligence streams.
+<br>
+<br>**Operational Summary:**
+<br>• Global Threat Level: **7.8** (Elevated)
+<br>• System Latency: 142ms (Nominal)
+<br>• Satellite GEOINT: 99.2% Coverage
+<br>
+<br>**How can I assist your analysis?** 
+<br>I can provide deep-dives into:
+<br>• **THREAT** levels and geopolitical friction.
+<br>• **REGIONAL** reports (Europe, Asia, Middle East).
+<br>• **MARKET** correlations and economic risks.
+<br>• **CRISIS** summaries and humanitarian metrics.`
 };
 
 const CURRENCIES = [
@@ -58,8 +133,13 @@ function switchDashboard(view) {
   document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.view === view));
   document.querySelectorAll('.dashboard-view').forEach(v => v.classList.toggle('active', v.id === `view-${view}`));
   document.getElementById('main-content').scrollTop = 0;
+  
+  // Re-animate and re-init charts to ensure they are visible and fresh
   animateKPIs(document.getElementById(`view-${view}`));
-  initChartsForView(view);
+  
+  if (typeof initChartsForView === 'function') {
+    initChartsForView(view);
+  }
 }
 
 document.querySelectorAll('.nav-item').forEach(item => {
@@ -399,35 +479,35 @@ function initChat() {
     userMsg.className = 'chat-msg user';
     userMsg.textContent = text;
     msgs.appendChild(userMsg);
+    msgs.scrollTop = msgs.scrollHeight;
 
-    // Pick response
     const lower = text.toLowerCase();
-    let resp = AI_RESPONSES['default'];
-    if (lower.includes('threat') || lower.includes('level') || lower.includes('risk')) resp = AI_RESPONSES['threat'];
-    else if (lower.includes('europe') || lower.includes('ukraine') || lower.includes('nato') || lower.includes('russia')) resp = AI_RESPONSES['europe'];
-    else if (lower.includes('market') || lower.includes('stock') || lower.includes('economy') || lower.includes('finance')) resp = AI_RESPONSES['market'];
+    let respKey = 'default';
+    if (lower.includes('threat') || lower.includes('level') || lower.includes('risk')) respKey = 'threat';
+    else if (lower.includes('europe') || lower.includes('ukraine') || lower.includes('nato') || lower.includes('russia')) respKey = 'europe';
+    else if (lower.includes('market') || lower.includes('stock') || lower.includes('economy') || lower.includes('finance')) respKey = 'market';
+    else if (lower.includes('crisis') || lower.includes('conflict')) respKey = 'crisis';
 
-    // Typewriter
+    const resp = AI_RESPONSES[respKey] || AI_RESPONSES['default'];
+
     setTimeout(() => {
       const aiMsg = document.createElement('div');
       aiMsg.className = 'chat-msg ai';
-      aiMsg.innerHTML = '<span class="msg-label">GCID ANALYST</span>';
+      aiMsg.innerHTML = '<span class="msg-label">GCA ANALYST</span>';
       msgs.appendChild(aiMsg);
-      msgs.scrollTop = msgs.scrollHeight;
-
-      let i = 0;
-      const respText = resp.replace(/\*\*/g, '').replace(/\n/g, '<br>');
       const contentSpan = document.createElement('span');
       aiMsg.appendChild(contentSpan);
 
+      let i = 0;
+      const respHtml = resp.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
       function type() {
-        if (i < respText.length) {
-          if (respText[i] === '<') {
-            const end = respText.indexOf('>', i);
-            contentSpan.innerHTML += respText.substring(i, end + 1);
+        if (i < respHtml.length) {
+          if (respHtml[i] === '<') {
+            const end = respHtml.indexOf('>', i);
+            contentSpan.innerHTML += respHtml.substring(i, end + 1);
             i = end + 1;
           } else {
-            contentSpan.innerHTML += respText[i];
+            contentSpan.innerHTML += respHtml[i];
             i++;
           }
           msgs.scrollTop = msgs.scrollHeight;
@@ -440,6 +520,73 @@ function initChat() {
 
   btn.addEventListener('click', send);
   input.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+}
+
+// ===== NEWS DETAIL PANEL =====
+function showNewsDetail(point) {
+  const panel = document.getElementById('news-detail-panel');
+  const overlay = document.getElementById('news-overlay');
+  if (!panel || !overlay) return;
+
+  // Update Content
+  document.getElementById('nd-country').textContent = point.country;
+  document.getElementById('nd-status').textContent = point.title || 'Active Intelligence Monitoring';
+  
+  // Update Video
+  const iframe = document.getElementById('nd-video-iframe');
+  if (point.yt) {
+    iframe.src = `https://www.youtube.com/embed/${point.yt}?autoplay=1&mute=1&modestbranding=1&controls=1`;
+  } else {
+    iframe.src = 'https://www.youtube.com/embed/LursjGYTsic?autoplay=1&mute=1&modestbranding=1';
+  }
+
+  // Update News List
+  const newsList = document.getElementById('nd-news-list');
+  const items = NEWS_DATABASE[point.country] || NEWS_DATABASE['default'];
+  newsList.innerHTML = items.map(n => `
+    <div class="nd-news-item">
+      <div class="nd-news-time">${n.time}</div>
+      <div class="nd-news-headline">${n.headline}</div>
+      <div class="nd-news-source">${n.source}</div>
+    </div>
+  `).join('');
+
+  // Show Panel
+  panel.classList.add('active');
+  overlay.classList.add('active');
+}
+
+function closeNewsDetail() {
+  const panel = document.getElementById('news-detail-panel');
+  const overlay = document.getElementById('news-overlay');
+  const iframe = document.getElementById('nd-video-iframe');
+  if (panel) panel.classList.remove('active');
+  if (overlay) overlay.classList.remove('active');
+  if (iframe) iframe.src = ''; // Stop video
+}
+
+// Close panel events
+document.getElementById('nd-close')?.addEventListener('click', closeNewsDetail);
+document.getElementById('news-overlay')?.addEventListener('click', closeNewsDetail);
+
+// Globalize for globe-section.js
+window.showNewsDetail = showNewsDetail;
+
+// ===== REAL-TIME DATA SIMULATION =====
+function startRealTimeSimulation() {
+  setInterval(() => {
+    document.querySelectorAll('.kpi-value').forEach(el => {
+      if (Math.random() > 0.8) {
+        const currentText = el.textContent.replace(/,/g, '');
+        const current = isNaN(parseFloat(currentText)) ? 0 : parseFloat(currentText);
+        const target = parseFloat(el.dataset.target) || 100;
+        const change = (Math.random() - 0.5) * (target * 0.05);
+        const newVal = Math.max(0, current + change);
+        const decimals = parseInt(el.dataset.decimals || '0');
+        el.textContent = decimals > 0 ? newVal.toFixed(decimals) : Math.round(newVal).toLocaleString();
+      }
+    });
+  }, 5000);
 }
 
 // ===== MARKET DATA SIMULATION =====
@@ -477,5 +624,15 @@ document.addEventListener('DOMContentLoaded', () => {
   renderFeedHealth();
   initChat();
   simulateMarkets();
+  startRealTimeSimulation();
   initChartsForView('overview');
 });
+
+// Update Clock
+setInterval(() => {
+  const clock = document.getElementById('clock');
+  if (clock) {
+    const now = new Date();
+    clock.textContent = now.toUTCString().slice(17, 25) + ' UTC';
+  }
+}, 1000);

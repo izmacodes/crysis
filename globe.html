@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCID — Global Crisis Intelligence Globe</title>
+  <meta name="description" content="Interactive 3D globe visualization for real-time geopolitical crisis intelligence monitoring.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="globe-section.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/globe.gl@2.35.1/dist/globe.gl.min.js"></script>
+</head>
+<body style="margin:0;overflow:hidden;background:#020304;">
+
+  <!-- ===== GLOBE SECTION ===== -->
+  <section class="globe-section" id="globe-section-container">
+
+    <!-- Corner decorations -->
+    <div class="gs-corner tl"></div>
+    <div class="gs-corner tr"></div>
+    <div class="gs-corner bl"></div>
+    <div class="gs-corner br"></div>
+
+    <!-- Vignette -->
+    <div class="gs-vignette"></div>
+
+    <!-- Header -->
+    <div class="gs-header">
+      <div class="gs-header-left">
+        <div class="gs-title-row">
+          <div class="gs-title-icon">🌐</div>
+          <h1 class="gs-title">Global Threat Monitor</h1>
+        </div>
+        <div class="gs-subtitle">Real-time geopolitical crisis intelligence ● 26 active hotspots</div>
+      </div>
+      <div class="gs-header-right">
+        <div class="gs-classification">TS // SCI // NOFORN</div>
+        <div class="gs-live-badge">
+          <div class="gs-live-dot"></div>
+          LIVE FEED
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Panel -->
+    <div class="gs-stats-panel">
+      <div class="gs-stat-card">
+        <span class="gs-stat-label">Active Conflicts</span>
+        <span class="gs-stat-number red" data-target="7">0</span>
+        <span class="gs-stat-sub">▲ 2 escalating</span>
+      </div>
+      <div class="gs-stat-card">
+        <span class="gs-stat-label">Economic Crises</span>
+        <span class="gs-stat-number orange" data-target="6">0</span>
+        <span class="gs-stat-sub">3 sovereign debt</span>
+      </div>
+      <div class="gs-stat-card">
+        <span class="gs-stat-label">Climate Events</span>
+        <span class="gs-stat-number yellow" data-target="6">0</span>
+        <span class="gs-stat-sub">▲ extreme severity</span>
+      </div>
+      <div class="gs-stat-card">
+        <span class="gs-stat-label">Cyber Incidents</span>
+        <span class="gs-stat-number cyan" data-target="5">0</span>
+        <span class="gs-stat-sub">2 critical infra</span>
+      </div>
+      <div class="gs-stat-card">
+        <span class="gs-stat-label">Affected Population</span>
+        <span class="gs-stat-number white" data-target="1.2" data-decimals="1" data-suffix="B">0</span>
+        <span class="gs-stat-sub">across 26 hotspots</span>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="gs-legend-panel">
+      <div class="gs-legend-title">Crisis Classification</div>
+      <div class="gs-legend-item" data-type="war">
+        <div class="gs-legend-dot war"></div>
+        <span class="gs-legend-text">Armed Conflict</span>
+        <span class="gs-legend-count">7</span>
+      </div>
+      <div class="gs-legend-item" data-type="economic">
+        <div class="gs-legend-dot economic"></div>
+        <span class="gs-legend-text">Economic Crisis</span>
+        <span class="gs-legend-count">6</span>
+      </div>
+      <div class="gs-legend-item" data-type="climate">
+        <div class="gs-legend-dot climate"></div>
+        <span class="gs-legend-text">Climate Disaster</span>
+        <span class="gs-legend-count">6</span>
+      </div>
+      <div class="gs-legend-item" data-type="cyber">
+        <div class="gs-legend-dot cyber"></div>
+        <span class="gs-legend-text">Cyber Attack</span>
+        <span class="gs-legend-count">5</span>
+      </div>
+    </div>
+
+    <!-- Globe Mount -->
+    <div class="gs-globe-wrap">
+      <div id="globe-mount"></div>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="globe-section-tooltip"></div>
+
+    <!-- Bottom Bar -->
+    <div class="gs-bottom-bar">
+      <div class="gs-coords">GCID SIGINT v4.2.1 ● CLASSIFIED</div>
+      <div class="gs-bottom-right">
+        <div class="gs-zoom-hint">SCROLL TO ZOOM ● DRAG TO ROTATE</div>
+      </div>
+    </div>
+
+  </section>
+
+  <script src="globe-section.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initGlobeSection();
+    });
+  </script>
+
+</body>
+</html>
