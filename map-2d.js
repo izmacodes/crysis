@@ -67,6 +67,29 @@ async function init2DMap() {
                 d3.select(this).attr('fill', '#1a2230').attr('stroke', 'rgba(0, 229, 255, 0.2)');
             });
 
+        // Add country labels from the same GeoJSON. Labels scale with zoom because
+        // they live in the map group alongside the country paths.
+        g.selectAll('.country-name-label')
+            .data(world.features)
+            .enter()
+            .append('text')
+            .attr('class', 'country-name-label')
+            .attr('transform', d => {
+                const centroid = path.centroid(d);
+                return Number.isFinite(centroid[0]) && Number.isFinite(centroid[1])
+                    ? `translate(${centroid[0]}, ${centroid[1]})`
+                    : 'translate(-9999,-9999)';
+            })
+            .attr('text-anchor', 'middle')
+            .attr('fill', 'rgba(240,244,248,0.7)')
+            .attr('font-size', '7px')
+            .attr('font-family', 'var(--font-mono)')
+            .attr('paint-order', 'stroke')
+            .attr('stroke', 'rgba(4,6,8,0.95)')
+            .attr('stroke-width', 2.5)
+            .style('pointer-events', 'none')
+            .text(d => d.properties?.name || d.properties?.NAME || '');
+
         // Add Pulsing Crisis Markers (from globe-section.js CRISIS_HOTSPOTS)
         renderPulsingMarkers(g, projection);
 

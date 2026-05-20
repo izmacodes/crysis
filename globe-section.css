@@ -426,6 +426,18 @@
   pointer-events: none;
 }
 
+.globe-html-label.country-label {
+  opacity: 0.52;
+  transform: translate(-50%, -50%) scale(0.78);
+}
+
+.globe-html-label.country-label .ghl-text {
+  color: rgba(240, 244, 248, 0.78);
+  background: rgba(4, 6, 8, 0.45);
+  border-color: rgba(0, 229, 255, 0.12);
+  text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+}
+
 .ghl-dot {
   width: 5px;
   height: 5px;

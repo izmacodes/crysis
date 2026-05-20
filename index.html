@@ -83,25 +83,25 @@
       </div>
     </div>
     <div class="kpi-row" id="kpi-overview">
-      <div class="kpi-card">
+      <div class="kpi-card" data-kpi-detail="active-crises" role="button" tabindex="0" title="Open live crisis details">
         <div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg></div>
         <div class="kpi-content"><span class="kpi-label">Active Crises</span><span class="kpi-value" data-target="47">0</span><span class="kpi-trend up">▲ 3 from yesterday</span></div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card" data-kpi-detail="threat-level" role="button" tabindex="0" title="Open live threat details">
         <div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
         <div class="kpi-content"><span class="kpi-label">Threat Level</span><span class="kpi-value" data-target="7.4" data-decimals="1">0</span><span class="kpi-trend up">▲ 0.3 elevated</span></div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card" data-kpi-detail="conflict-zones" role="button" tabindex="0" title="Open conflict zone details">
         <div class="kpi-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
         <div class="kpi-content"><span class="kpi-label">Conflict Zones</span><span class="kpi-value" data-target="23">0</span><span class="kpi-trend neutral">— stable</span></div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card" data-kpi-detail="displaced" role="button" tabindex="0" title="Open displacement details">
         <div class="kpi-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <div class="kpi-content"><span class="kpi-label">Displaced (M)</span><span class="kpi-value" data-target="114.2" data-decimals="1">0</span><span class="kpi-trend up">▲ 2.1M this month</span></div>
       </div>
-      <div class="kpi-card">
+      <div class="kpi-card" data-kpi-detail="sanctions" role="button" tabindex="0" title="Open sanctions details">
         <div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <div class="kpi-content"><span class="kpi-label">Active Sanctions</span><span class="kpi-value" data-target="892">0</span><span class="kpi-trend up">▲ 14 new</span></div>
+        <div class="kpi-content"><span class="kpi-label">Active Sanctions</span><span class="kpi-value" data-target="906">0</span><span class="kpi-trend up">▲ 14 new</span></div>
       </div>
     </div>
     <!-- ===== PREMIUM GLOBE SECTION ===== -->
@@ -161,13 +161,13 @@
 
     <div class="content-row">
       <div class="content-main-col">
-        <div class="glass-panel">
+        <div class="glass-panel" data-kpi-detail="market-intelligence" role="button" tabindex="0" title="Open live market intelligence">
           <div class="panel-header"><span class="panel-title">📉 Market Intelligence</span></div>
           <div class="panel-body"><div class="chart-wrap" style="height:280px"><canvas id="chart-market-overview"></canvas></div></div>
         </div>
       </div>
       <div class="content-aside-col">
-        <div class="glass-panel">
+        <div class="glass-panel" data-kpi-detail="live-alerts" role="button" tabindex="0" title="Open live alert details">
           <div class="panel-header"><span class="panel-title">⚡ Live Alert Feed</span><span style="font-size:10px;color:var(--text-muted);font-family:var(--font-mono)">LIVE</span></div>
           <div class="panel-body alert-feed" id="alert-feed"></div>
         </div>
@@ -178,57 +178,59 @@
     <div class="view-header" style="margin-top: 40px;">
       <div>
         <div class="view-title"><span class="title-icon" style="color:var(--danger)">☣</span> Crisis Deep Dive: UA & PS</div>
-        <div class="view-subtitle">Detailed strategic analysis of primary conflict zones</div>
+        <div class="view-subtitle">Select countries or conflict zones for live related strategic analysis</div>
       </div>
     </div>
     <div class="content-row">
-      <div class="glass-panel" style="flex:1">
+      <div class="glass-panel" style="flex:1" data-kpi-detail="strategic-a" role="button" tabindex="0" title="Open selected zone analysis">
         <div class="panel-header">
-          <span class="panel-title">Strategic Analysis: Ukraine</span>
-          <span class="status-indicator"><div class="dot red"></div>CRITICAL</span>
+          <span class="panel-title" id="deep-title-a">Strategic Analysis: Ukraine</span>
+          <select class="analysis-country-select" id="deep-select-a" title="Select crisis zone"></select>
+          <span class="status-indicator" id="deep-status-a"><div class="dot red"></div>CRITICAL</span>
         </div>
         <div class="panel-body">
           <div class="analysis-grid">
             <div class="analysis-stat-box">
-              <span class="label">Military Tension</span>
-              <span class="value red">92%</span>
+              <span class="label" id="deep-a-label-1">Military Tension</span>
+              <span class="value red" id="deep-a-value-1">92%</span>
             </div>
             <div class="analysis-stat-box">
-              <span class="label">Supply Chain Risk</span>
-              <span class="value amber">74%</span>
+              <span class="label" id="deep-a-label-2">Supply Chain Risk</span>
+              <span class="value amber" id="deep-a-value-2">74%</span>
             </div>
           </div>
-          <p class="analysis-text">Active offensive operations detected in the eastern sector. Logistics chokepoints show 12% increased congestion. High probability of regional escalation within 72 hours.</p>
+          <p class="analysis-text" id="deep-text-a">Active offensive operations detected in the eastern sector. Logistics chokepoints show 12% increased congestion. High probability of regional escalation within 72 hours.</p>
           <div class="chart-wrap" style="height:150px"><canvas id="chart-ua-deep"></canvas></div>
         </div>
       </div>
-      <div class="glass-panel" style="flex:1">
+      <div class="glass-panel" style="flex:1" data-kpi-detail="strategic-b" role="button" tabindex="0" title="Open selected zone analysis">
         <div class="panel-header">
-          <span class="panel-title">Strategic Analysis: Palestine</span>
-          <span class="status-indicator"><div class="dot red"></div>CRITICAL</span>
+          <span class="panel-title" id="deep-title-b">Strategic Analysis: Palestine</span>
+          <select class="analysis-country-select" id="deep-select-b" title="Select crisis zone"></select>
+          <span class="status-indicator" id="deep-status-b"><div class="dot red"></div>CRITICAL</span>
         </div>
         <div class="panel-body">
           <div class="analysis-grid">
             <div class="analysis-stat-box">
-              <span class="label">Humanitarian Index</span>
-              <span class="value red">96%</span>
+              <span class="label" id="deep-b-label-1">Humanitarian Index</span>
+              <span class="value red" id="deep-b-value-1">96%</span>
             </div>
             <div class="analysis-stat-box">
-              <span class="label">Regional Stability</span>
-              <span class="value amber">22%</span>
+              <span class="label" id="deep-b-label-2">Regional Stability</span>
+              <span class="value amber" id="deep-b-value-2">22%</span>
             </div>
           </div>
-          <p class="analysis-text">Severe resource depletion in the Gaza sector. Surveillance assets report 85% infrastructure degradation. High volatility in neighboring maritime corridors.</p>
+          <p class="analysis-text" id="deep-text-b">Severe resource depletion in the Gaza sector. Surveillance assets report 85% infrastructure degradation. High volatility in neighboring maritime corridors.</p>
           <div class="chart-wrap" style="height:150px"><canvas id="chart-ps-deep"></canvas></div>
         </div>
       </div>
     </div>
     <div class="content-row">
-      <div class="glass-panel" style="flex:1">
+      <div class="glass-panel" style="flex:1" data-kpi-detail="threat-level" role="button" tabindex="0" title="Open live threat signals">
         <div class="panel-header"><span class="panel-title">Threat Assessment</span></div>
         <div class="panel-body"><div class="chart-wrap"><canvas id="chart-threat"></canvas></div></div>
       </div>
-      <div class="glass-panel" style="flex:1">
+      <div class="glass-panel" style="flex:1" data-kpi-detail="regional-hotspots" role="button" tabindex="0" title="Open live regional hotspot details">
         <div class="panel-header"><span class="panel-title">Regional Hotspots</span></div>
         <div class="panel-body"><div class="chart-wrap"><canvas id="chart-regions"></canvas></div></div>
       </div>
@@ -254,13 +256,13 @@
         <div class="panel-header"><span class="panel-title">Active Crises</span></div>
         <div class="panel-body" id="crisis-list" style="max-height:380px;overflow-y:auto"></div>
       </div>
-      <div class="glass-panel content-aside-col">
+      <div class="glass-panel content-aside-col" data-kpi-detail="severity-distribution" role="button" tabindex="0" title="Open severity details">
         <div class="panel-header"><span class="panel-title">Severity Distribution</span></div>
         <div class="panel-body"><div class="chart-wrap"><canvas id="chart-severity"></canvas></div></div>
       </div>
     </div>
     <div class="content-row">
-      <div class="glass-panel" style="flex:1">
+      <div class="glass-panel" style="flex:1" data-kpi-detail="crisis-timeline" role="button" tabindex="0" title="Open crisis timeline details">
         <div class="panel-header"><span class="panel-title">Crisis Timeline (30 Days)</span></div>
         <div class="panel-body"><div class="chart-wrap"><canvas id="chart-crisis-timeline"></canvas></div></div>
       </div>
@@ -287,17 +289,17 @@
         <div class="panel-header"><span class="panel-title">Market Performance</span></div>
         <div class="panel-body"><div class="chart-wrap" style="height:320px"><canvas id="chart-market-main"></canvas></div></div>
       </div>
-      <div class="glass-panel" style="flex:1">
+      <div class="glass-panel" style="flex:1" data-kpi-detail="analytics-events" role="button" tabindex="0">
         <div class="panel-header"><span class="panel-title">Sector Performance</span></div>
         <div class="panel-body"><div class="chart-wrap" style="height:320px"><canvas id="chart-sectors"></canvas></div></div>
       </div>
     </div>
     <div class="content-row">
-      <div class="glass-panel" style="flex:1">
+      <div class="glass-panel" style="flex:1" data-kpi-detail="analytics-sources" role="button" tabindex="0">
         <div class="panel-header"><span class="panel-title">Commodities</span></div>
         <div class="panel-body"><div class="chart-wrap"><canvas id="chart-commodities"></canvas></div></div>
       </div>
-      <div class="glass-panel" style="flex:1">
+      <div class="glass-panel" style="flex:1" data-kpi-detail="analytics-health" role="button" tabindex="0">
         <div class="panel-header"><span class="panel-title">Currency Pairs</span></div>
         <div class="panel-body">
           <table class="data-table" id="currency-table">
@@ -362,13 +364,13 @@
       </div>
     </div>
     <div class="kpi-row">
-      <div class="kpi-card"><div class="kpi-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div><div class="kpi-content"><span class="kpi-label">Data Points</span><span class="kpi-value" data-target="1247832">0</span><span class="kpi-trend up">▲ 24hr</span></div></div>
-      <div class="kpi-card"><div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="kpi-content"><span class="kpi-label">Uptime</span><span class="kpi-value" data-target="99.97" data-decimals="2">0</span><span class="kpi-trend neutral">%</span></div></div>
-      <div class="kpi-card"><div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="kpi-content"><span class="kpi-label">Avg Latency</span><span class="kpi-value" data-target="142">0</span><span class="kpi-trend down">ms ▼ 12ms</span></div></div>
-      <div class="kpi-card"><div class="kpi-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="kpi-content"><span class="kpi-label">Feeds Active</span><span class="kpi-value" data-target="34">0</span><span class="kpi-trend neutral">of 36</span></div></div>
+      <div class="kpi-card" data-kpi-detail="analytics-data" role="button" tabindex="0"><div class="kpi-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div><div class="kpi-content"><span class="kpi-label">Data Points</span><span class="kpi-value" id="analytics-data-points" data-target="0">0</span><span class="kpi-trend up" id="analytics-data-trend">live cache</span></div></div>
+      <div class="kpi-card" data-kpi-detail="analytics-health" role="button" tabindex="0"><div class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><div class="kpi-content"><span class="kpi-label">Uptime</span><span class="kpi-value" id="analytics-uptime" data-target="0" data-decimals="2">0</span><span class="kpi-trend neutral">%</span></div></div>
+      <div class="kpi-card" data-kpi-detail="analytics-health" role="button" tabindex="0"><div class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="kpi-content"><span class="kpi-label">Avg Latency</span><span class="kpi-value" id="analytics-latency" data-target="0">0</span><span class="kpi-trend down" id="analytics-latency-trend">ms</span></div></div>
+      <div class="kpi-card" data-kpi-detail="analytics-health" role="button" tabindex="0"><div class="kpi-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3l-3 9H2"/></svg></div><div class="kpi-content"><span class="kpi-label">Feeds Active</span><span class="kpi-value" id="analytics-feeds-active" data-target="0">0</span><span class="kpi-trend neutral" id="analytics-feeds-total">of 0</span></div></div>
     </div>
     <div class="content-row">
-      <div class="glass-panel" style="flex:1">
+      <div class="glass-panel" style="flex:1" data-kpi-detail="analytics-pipeline" role="button" tabindex="0">
         <div class="panel-header"><span class="panel-title">Event Frequency (30d)</span></div>
         <div class="panel-body"><div class="chart-wrap"><canvas id="chart-event-freq"></canvas></div></div>
       </div>

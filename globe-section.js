@@ -12,6 +12,7 @@ const CRISIS_HOTSPOTS = [
   { id: 'sd', lat: 12.86, lng: 30.22, country: 'Sudan', title: 'Khartoum Civil War', type: 'war', severity: 88, affected: '9.1M', color: '#ff2d55', radius: 1.5, yt: 'JANOG1UYo8Y' },
   { id: 'mm', lat: 19.76, lng: 96.07, country: 'Myanmar', title: 'Junta Resistance War', type: 'war', severity: 78, affected: '4.5M', color: '#ff2d55', radius: 1.3, yt: 'LuKwFajn37U' },
   { id: 'ye', lat: 15.55, lng: 48.52, country: 'Yemen', title: 'Houthi Proxy Conflict', type: 'war', severity: 82, affected: '21.6M', color: '#ff2d55', radius: 1.4, yt: 'gCNeDWCI0vo' },
+  { id: 'ir', lat: 35.69, lng: 51.39, country: 'Iran', title: 'Regional Escalation Watch', type: 'war', severity: 83, affected: '89M', color: '#ff2d55', radius: 1.35, yt: 'Ap-UM1O9RBU' },
   { id: 'cd', lat: -1.68, lng: 29.04, country: 'DR Congo', title: 'M23 Eastern Offensive', type: 'war', severity: 75, affected: '6.9M', color: '#ff2d55', radius: 1.2, yt: 'LuKwFajn37U' },
   { id: 'so', lat: 2.05, lng: 45.32, country: 'Somalia', title: 'Al-Shabaab Insurgency', type: 'war', severity: 70, affected: '3.8M', color: '#ff2d55', radius: 1.1, yt: 'JANOG1UYo8Y' },
 
@@ -59,6 +60,7 @@ const TYPE_ICONS = {
 // ── Globe Initialization ────────────────────────────────────────────
 let globeSectionInited = false;
 let globeInstance = null;
+let globeCountryLabels = [];
 
 function initGlobeSection() {
   if (globeSectionInited) return;
@@ -122,16 +124,17 @@ function _buildGlobeSection(container) {
     .arcStroke(0.3)
     .arcAltitudeAutoScale(0.4)
 
-    // ── HTML Labels for top crises ────────────────────────────────
+    // ── HTML Labels for countries and top crises ─────────────────
     .htmlElementsData(CRISIS_HOTSPOTS.filter(d => d.severity >= 80))
     .htmlLat(d => d.lat)
     .htmlLng(d => d.lng)
     .htmlAltitude(d => d.severity / 500 + 0.02)
     .htmlElement(d => {
       const el = document.createElement('div');
-      el.className = 'globe-html-label';
-      el.innerHTML = `<span class="ghl-dot" style="background:${d.color};box-shadow:0 0 8px ${d.color}"></span>
-        <span class="ghl-text">${d.country}</span>`;
+      el.className = d.kind === 'country' ? 'globe-html-label country-label' : 'globe-html-label';
+      el.innerHTML = d.kind === 'country'
+        ? `<span class="ghl-text">${d.country}</span>`
+        : `<span class="ghl-dot" style="background:${d.color};box-shadow:0 0 8px ${d.color}"></span><span class="ghl-text">${d.country}</span>`;
       el.style.pointerEvents = 'none';
       return el;
     })
@@ -139,6 +142,7 @@ function _buildGlobeSection(container) {
     (globeEl);
 
   globeInstance = globe;
+  loadGlobeCountryLabels();
 
   // ── Customize Three.js Scene ────────────────────────────────────
   const scene = globe.scene();
@@ -343,6 +347,38 @@ function _animateStatCounters() {
 
 // ── Live Earthquake Marker Update ───────────────────────────────────
 // Called by app.js → updateGlobeWithEarthquakes when USGS data arrives
+async function loadGlobeCountryLabels() {
+  if (!globeInstance) return;
+  try {
+    const world = await fetch('https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson').then(r => r.json());
+    globeCountryLabels = world.features.map(feature => {
+      const centroid = d3.geoCentroid(feature);
+      const name = feature.properties?.name || feature.properties?.NAME || 'Unknown';
+      return {
+        id: `country-${name}`,
+        kind: 'country',
+        lat: centroid[1],
+        lng: centroid[0],
+        country: name,
+        color: '#00e5ff',
+        severity: 0,
+      };
+    }).filter(d => Number.isFinite(d.lat) && Number.isFinite(d.lng));
+    refreshGlobeSectionData();
+  } catch (error) {
+    console.warn('[GCA Globe] Country label load failed:', error.message);
+  }
+}
+
+function refreshGlobeSectionData(extraMarkers = []) {
+  if (!globeInstance) return;
+  const allMarkers = [...CRISIS_HOTSPOTS, ...extraMarkers];
+  globeInstance
+    .pointsData(allMarkers)
+    .ringsData(allMarkers)
+    .htmlElementsData([...globeCountryLabels, ...allMarkers.filter(d => d.severity >= 80)]);
+}
+
 function updateGlobeSectionMarkers(earthquakeData) {
   if (!globeInstance || !earthquakeData) return;
 
@@ -361,15 +397,8 @@ function updateGlobeSectionMarkers(earthquakeData) {
     yt: null,
   }));
 
-  // Merge with existing crisis hotspots
-  const allMarkers = [...CRISIS_HOTSPOTS, ...quakeMarkers];
+  refreshGlobeSectionData(quakeMarkers);
 
-  // Update globe data layers
-  globeInstance
-    .pointsData(allMarkers)
-    .ringsData(allMarkers)
-    .htmlElementsData(allMarkers.filter(d => d.severity >= 80));
-
-  console.log(`[GCA Globe] Added ${quakeMarkers.length} earthquake markers (total: ${allMarkers.length})`);
+  console.log(`[GCA Globe] Added ${quakeMarkers.length} earthquake markers (total: ${CRISIS_HOTSPOTS.length + quakeMarkers.length})`);
 }
 window.updateGlobeSectionMarkers = updateGlobeSectionMarkers;
