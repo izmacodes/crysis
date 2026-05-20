@@ -44,14 +44,16 @@ const TYPE_LABELS = {
   war: 'ARMED CONFLICT',
   economic: 'ECONOMIC CRISIS',
   climate: 'CLIMATE DISASTER',
-  cyber: 'CYBER ATTACK'
+  cyber: 'CYBER ATTACK',
+  earthquake: 'SEISMIC EVENT'
 };
 
 const TYPE_ICONS = {
   war: '⚔',
   economic: '📉',
   climate: '🌡',
-  cyber: '🛡'
+  cyber: '🛡',
+  earthquake: '🔴'
 };
 
 // ── Globe Initialization ────────────────────────────────────────────
@@ -338,3 +340,36 @@ function _animateStatCounters() {
     requestAnimationFrame(step);
   });
 }
+
+// ── Live Earthquake Marker Update ───────────────────────────────────
+// Called by app.js → updateGlobeWithEarthquakes when USGS data arrives
+function updateGlobeSectionMarkers(earthquakeData) {
+  if (!globeInstance || !earthquakeData) return;
+
+  // Convert earthquake data to globe-compatible format
+  const quakeMarkers = earthquakeData.map((q, i) => ({
+    id: `eq-${i}`,
+    lat: q.lat,
+    lng: q.lng,
+    country: q.country || 'Unknown',
+    title: q.title || `M${q.magnitude} Earthquake`,
+    type: 'earthquake',
+    severity: q.severity || (q.magnitude >= 7 ? 100 : q.magnitude >= 5.5 ? 80 : 50),
+    affected: q.magnitude ? `M${q.magnitude.toFixed(1)}` : 'N/A',
+    color: q.color || '#ff2d55',
+    radius: q.magnitude ? Math.max(0.8, q.magnitude / 5) : 1.0,
+    yt: null,
+  }));
+
+  // Merge with existing crisis hotspots
+  const allMarkers = [...CRISIS_HOTSPOTS, ...quakeMarkers];
+
+  // Update globe data layers
+  globeInstance
+    .pointsData(allMarkers)
+    .ringsData(allMarkers)
+    .htmlElementsData(allMarkers.filter(d => d.severity >= 80));
+
+  console.log(`[GCA Globe] Added ${quakeMarkers.length} earthquake markers (total: ${allMarkers.length})`);
+}
+window.updateGlobeSectionMarkers = updateGlobeSectionMarkers;

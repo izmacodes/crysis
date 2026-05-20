@@ -595,8 +595,8 @@ function simulateMarkets() {
     { id: 'sp500', base: 5218.47 },
     { id: 'nasdaq', base: 16340.21 },
     { id: 'dow', base: 39127.80 },
-    { id: 'ftse', base: 8247.15 },
-    { id: 'nikkei', base: 38902.50 },
+    { id: 'gold', base: 220.50 },
+    { id: 'eem', base: 42.15 },
   ];
   setInterval(() => {
     indices.forEach(idx => {
@@ -613,8 +613,77 @@ function simulateMarkets() {
   }, 3000);
 }
 
+// ===== LIVE DATA UPDATE FUNCTIONS (called by api-client.js auto-refresh) =====
+function updateAlertFeedWithLiveData(liveNews) {
+  const feed = document.getElementById('alert-feed');
+  if (!feed || !liveNews) return;
+  feed.innerHTML = ''; // Clear simulated alerts
+  liveNews.forEach(article => {
+    const div = document.createElement('div');
+    div.className = `alert-item ${article.severity}`;
+    div.innerHTML = `<span class="alert-severity">${article.severity.toUpperCase()}</span><span class="alert-text">${article.text}</span><span class="alert-time">${article.time} — ${article.source}</span>`;
+    if (article.url) {
+      div.style.cursor = 'pointer';
+      div.addEventListener('click', () => window.open(article.url, '_blank'));
+    }
+    feed.appendChild(div);
+  });
+  console.log(`[GCA] Alert feed updated with ${liveNews.length} live articles`);
+}
+window.updateAlertFeedWithLiveData = updateAlertFeedWithLiveData;
+
+function updateMarketsWithLiveData(liveMarkets) {
+  if (!liveMarkets) return;
+  liveMarkets.forEach(m => {
+    const valEl = document.getElementById(`${m.id}-val`);
+    const chgEl = document.getElementById(`${m.id}-chg`);
+    if (valEl) valEl.textContent = m.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (chgEl) {
+      chgEl.textContent = (m.change >= 0 ? '+' : '') + m.change.toFixed(2) + '%';
+      chgEl.className = 'market-change ' + (m.change >= 0 ? 'positive' : 'negative');
+    }
+  });
+  console.log(`[GCA] Markets updated with ${liveMarkets.length} live quotes`);
+}
+window.updateMarketsWithLiveData = updateMarketsWithLiveData;
+
+function updateCrisisListWithGdelt(gdeltEvents) {
+  const el = document.getElementById('crisis-list');
+  if (!el || !gdeltEvents) return;
+  // Prepend live GDELT events before simulated crises
+  const liveHtml = gdeltEvents.map(e => `
+    <div class="crisis-item" ${e.url ? `style="cursor:pointer" onclick="window.open('${e.url}','_blank')"` : ''}>
+      <div class="crisis-severity-bar ${e.severity}"></div>
+      <div class="crisis-info"><div class="crisis-name">🔴 ${e.name}</div><div class="crisis-region">${e.region} — ${e.source} — ${e.time}</div></div>
+      <div class="crisis-stat">LIVE</div>
+    </div>
+  `).join('');
+  const simHtml = CRISES.map(c => `
+    <div class="crisis-item">
+      <div class="crisis-severity-bar ${c.severity}"></div>
+      <div class="crisis-info"><div class="crisis-name">${c.name}</div><div class="crisis-region">${c.region} — ${c.status}</div></div>
+      <div class="crisis-stat">${c.casualties}</div>
+    </div>
+  `).join('');
+  el.innerHTML = liveHtml + simHtml;
+  console.log(`[GCA] Crisis list updated with ${gdeltEvents.length} GDELT events`);
+}
+
+function updateGlobeWithEarthquakes(quakes) {
+  // This will be called by the auto-refresh to add new earthquake markers
+  if (typeof updateGlobeSectionMarkers === 'function') {
+    updateGlobeSectionMarkers(quakes);
+  }
+  if (typeof update2DMapMarkers === 'function') {
+    update2DMapMarkers(quakes);
+  }
+  console.log(`[GCA] Globe/map updated with ${quakes.length} earthquake markers`);
+}
+window.updateGlobeWithEarthquakes = updateGlobeWithEarthquakes;
+
 // ===== INIT =====
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  // 1. Start with simulated data immediately (no lag)
   animateKPIs(document.getElementById('view-overview'));
   initGlobe();
   seedAlerts();
@@ -626,6 +695,44 @@ document.addEventListener('DOMContentLoaded', () => {
   simulateMarkets();
   startRealTimeSimulation();
   initChartsForView('overview');
+
+  // 2. Try to overlay LIVE data from APIs (non-blocking)
+  if (typeof GCA_API !== 'undefined') {
+    console.log('[GCA] Attempting to connect to live data sources...');
+
+    // News → Alert Feed
+    try {
+      const liveNews = await GCA_API.fetchLiveNews();
+      if (liveNews) updateAlertFeedWithLiveData(liveNews);
+    } catch (e) { console.warn('[GCA] News API fallback to simulated:', e.message); }
+
+    // Markets → Index Cards
+    try {
+      const liveMarkets = await GCA_API.fetchLiveMarkets();
+      if (liveMarkets) updateMarketsWithLiveData(liveMarkets);
+    } catch (e) { console.warn('[GCA] Markets API fallback to simulated:', e.message); }
+
+    // USGS Earthquakes → Globe + Map markers
+    try {
+      const quakes = await GCA_API.fetchEarthquakes();
+      if (quakes) updateGlobeWithEarthquakes(quakes);
+    } catch (e) { console.warn('[GCA] USGS API fallback to simulated:', e.message); }
+
+    // GDELT → Crisis List
+    try {
+      const gdelt = await GCA_API.fetchGdeltCrises();
+      if (gdelt) updateCrisisListWithGdelt(gdelt);
+    } catch (e) { console.warn('[GCA] GDELT API fallback to simulated:', e.message); }
+
+    // Update status badge & start auto-refresh
+    GCA_API.updateApiStatusBadge();
+    GCA_API.startAutoRefresh();
+
+    const status = GCA_API.getApiStatus();
+    console.log('[GCA] API Status:', status);
+  } else {
+    console.log('[GCA] api.js not loaded — running fully simulated');
+  }
 });
 
 // Update Clock

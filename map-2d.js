@@ -1,9 +1,14 @@
 /**
  * GCA — Strategic 2D Map Module
  * Uses D3.js to render a tactical world map with pulsing markers.
+ * Supports live earthquake data injection via update2DMapMarkers().
  */
 
 const MAP_DATA_URL = 'https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson';
+
+// ── Store references for live updates ────────────────────────────────
+let _mapG = null;
+let _mapProjection = null;
 
 async function init2DMap() {
     const container = document.getElementById('map-2d-container');
@@ -28,6 +33,10 @@ async function init2DMap() {
         .translate([width / 2, height / 1.5]);
 
     const path = d3.geoPath().projection(projection);
+
+    // Store references for live earthquake updates
+    _mapG = g;
+    _mapProjection = projection;
 
     // Zoom behavior
     const zoom = d3.zoom()
@@ -58,7 +67,7 @@ async function init2DMap() {
                 d3.select(this).attr('fill', '#1a2230').attr('stroke', 'rgba(0, 229, 255, 0.2)');
             });
 
-        // Add Pulsing Markers
+        // Add Pulsing Crisis Markers (from globe-section.js CRISIS_HOTSPOTS)
         renderPulsingMarkers(g, projection);
 
     } catch (error) {
@@ -133,8 +142,82 @@ function renderPulsingMarkers(g, projection) {
         .text(d => d.country.toUpperCase());
 }
 
+// ── Live Earthquake Marker Update ────────────────────────────────────
+// Called by app.js → updateGlobeWithEarthquakes → update2DMapMarkers
+function update2DMapMarkers(earthquakeData) {
+    if (!_mapG || !_mapProjection || !earthquakeData) return;
+
+    // Remove old earthquake markers
+    _mapG.selectAll('.earthquake-marker').remove();
+
+    const eqMarkers = _mapG.selectAll('.earthquake-marker')
+        .data(earthquakeData)
+        .enter()
+        .append('g')
+        .attr('class', 'earthquake-marker')
+        .attr('transform', d => {
+            const [x, y] = _mapProjection([d.lng, d.lat]);
+            return `translate(${x}, ${y})`;
+        });
+
+    // Pulse Ring
+    eqMarkers.append('circle')
+        .attr('r', 0)
+        .attr('fill', 'none')
+        .attr('stroke', d => d.color || '#ff2d55')
+        .attr('stroke-width', 2)
+        .style('opacity', 0.8)
+        .append('animate')
+        .attr('attributeName', 'r')
+        .attr('from', 3)
+        .attr('to', 20)
+        .attr('dur', '1.5s')
+        .attr('repeatCount', 'indefinite');
+
+    // Fade animation
+    eqMarkers.append('circle')
+        .attr('r', 0)
+        .attr('fill', 'none')
+        .attr('stroke', d => d.color || '#ff2d55')
+        .attr('stroke-width', 1)
+        .style('opacity', 0.8)
+        .append('animate')
+        .attr('attributeName', 'opacity')
+        .attr('from', 0.8)
+        .attr('to', 0)
+        .attr('dur', '1.5s')
+        .attr('repeatCount', 'indefinite');
+
+    // Center Dot (scaled by magnitude)
+    eqMarkers.append('circle')
+        .attr('r', d => d.magnitude ? Math.max(3, d.magnitude / 2) : 4)
+        .attr('fill', d => d.color || '#ff2d55')
+        .style('cursor', 'pointer')
+        .on('click', (event, d) => {
+            if (typeof showNewsDetail === 'function') {
+                showNewsDetail(d);
+            }
+        })
+        .append('title')
+        .text(d => `${d.country}: ${d.title}`);
+
+    // Labels for large earthquakes (M6+)
+    eqMarkers.filter(d => d.magnitude && d.magnitude >= 6)
+        .append('text')
+        .attr('dy', -12)
+        .attr('text-anchor', 'middle')
+        .attr('fill', '#ff2d55')
+        .attr('font-size', '10px')
+        .attr('font-family', 'var(--font-mono)')
+        .attr('font-weight', 'bold')
+        .style('pointer-events', 'none')
+        .text(d => `M${d.magnitude.toFixed(1)}`);
+
+    console.log(`[GCA 2D Map] Added ${earthquakeData.length} earthquake markers`);
+}
+window.update2DMapMarkers = update2DMapMarkers;
+
 // Initialize on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
-    // Small delay to ensure container has dimensions
     setTimeout(init2DMap, 500);
 });

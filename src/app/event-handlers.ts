@@ -1161,6 +1161,7 @@ export class EventHandlerManager implements AppModule {
       yesPrice: p.yesPrice,
       noPrice: 100 - p.yesPrice,
       volume24h: 0,
+      volume: 0,
       liquidity: 0,
     }));
     this.ctx.latestPredictions = predictions;

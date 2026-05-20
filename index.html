@@ -58,7 +58,7 @@
   </div>
   <div class="topbar-center">
     <div class="status-indicator"><div class="dot green"></div><span>Data Feeds</span></div>
-    <div class="status-indicator"><div class="dot green"></div><span>API</span></div>
+    <div class="status-indicator"><div class="dot green" id="api-status-dot"></div><span id="api-status-badge">API</span></div>
     <div class="status-indicator"><div class="dot amber"></div><span>Satellites</span></div>
     <div class="threat-level-badge" id="threat-badge">THREAT: ELEVATED</div>
   </div>
@@ -279,8 +279,8 @@
       <div class="market-card"><div class="market-name">S&P 500</div><div class="market-value" id="sp500-val">5,218.47</div><div class="market-change positive" id="sp500-chg">+0.42%</div></div>
       <div class="market-card"><div class="market-name">NASDAQ</div><div class="market-value" id="nasdaq-val">16,340.21</div><div class="market-change positive" id="nasdaq-chg">+0.68%</div></div>
       <div class="market-card"><div class="market-name">DOW JONES</div><div class="market-value" id="dow-val">39,127.80</div><div class="market-change negative" id="dow-chg">-0.13%</div></div>
-      <div class="market-card"><div class="market-name">FTSE 100</div><div class="market-value" id="ftse-val">8,247.15</div><div class="market-change positive" id="ftse-chg">+0.21%</div></div>
-      <div class="market-card"><div class="market-name">NIKKEI 225</div><div class="market-value" id="nikkei-val">38,902.50</div><div class="market-change negative" id="nikkei-chg">-0.35%</div></div>
+      <div class="market-card"><div class="market-name">GOLD</div><div class="market-value" id="gold-val">220.50</div><div class="market-change positive" id="gold-chg">+0.15%</div></div>
+      <div class="market-card"><div class="market-name">EMERGING MARKETS</div><div class="market-value" id="eem-val">42.15</div><div class="market-change negative" id="eem-chg">-0.22%</div></div>
     </div>
     <div class="content-row">
       <div class="glass-panel" style="flex:2">
@@ -552,6 +552,13 @@
   </div>
 </div>
 
+<script type="module">
+  window.ENV = {
+    VITE_NEWS_API_KEY: import.meta.env.VITE_NEWS_API_KEY,
+    VITE_ALPHA_VANTAGE_KEY: import.meta.env.VITE_ALPHA_VANTAGE_KEY
+  };
+</script>
+<script src="api.js"></script>
 <script src="charts.js"></script>
 <script src="globe-section.js"></script>
 <script src="map-2d.js"></script>
