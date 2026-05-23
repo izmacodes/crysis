@@ -5,9 +5,9 @@
   "version": "2.6.7",
   "identifier": "app.worldmonitor.desktop",
   "build": {
-    "beforeDevCommand": "npm run build:sidecar-sebuf && node scripts/build-sidecar-handlers.mjs && npm run dev",
+    "beforeDevCommand": "npm run build:sidecar-sebuf && node backend/scripts/builders/build-sidecar-handlers.mjs && npm run dev",
     "beforeBuildCommand": "npm run build:desktop",
-    "frontendDist": "../dist",
+    "frontendDist": "../frontend/dist",
     "devUrl": "http://localhost:3000"
   },
   "app": {
@@ -52,12 +52,12 @@
       "icons/icon.ico"
     ],
     "resources": [
-      "../api",
+      "../backend/api",
       "sidecar/local-api-server.mjs",
       "sidecar/package.json",
       "sidecar/node",
       "../data",
-      "../src/config"
+      "../frontend/src/config"
     ],
     "windows": {
       "digestAlgorithm": "sha256",

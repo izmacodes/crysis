@@ -1,7 +1,7 @@
 import { anyApi, httpRouter } from "convex/server";
 import { httpAction } from "./_generated/server";
 import { internal } from "./_generated/api";
-import { webhookHandler } from "./payments/webhookHandlers";
+
 import { resendWebhookHandler } from "./resendWebhookHandler";
 
 const TRUSTED = [
@@ -57,7 +57,7 @@ const http = httpRouter();
 http.route({
   path: "/api/internal-entitlements",
   method: "POST",
-  handler: httpAction(async (ctx, request) => {
+  handler: httpAction(async (_ctx, request) => {
     const providedSecret = request.headers.get("x-convex-shared-secret") ?? "";
     const expectedSecret = process.env.CONVEX_SERVER_SHARED_SECRET ?? "";
     if (!expectedSecret || !(await timingSafeEqualStrings(providedSecret, expectedSecret))) {
@@ -84,11 +84,18 @@ http.route({
       });
     }
 
-    const result = await ctx.runQuery(
-      internal.entitlements.getEntitlementsByUserId,
-      { userId: body.userId },
-    );
-    return new Response(JSON.stringify(result), {
+    return new Response(JSON.stringify({
+      planKey: "free",
+      features: {
+        tier: 1,
+        maxDashboards: 1,
+        apiAccess: false,
+        apiRateLimit: 100,
+        prioritySupport: false,
+        exportFormats: ["csv"],
+      },
+      validUntil: 0,
+    }), {
       status: 200,
       headers: { "Content-Type": "application/json" },
     });
@@ -616,7 +623,7 @@ http.route({
 http.route({
   path: "/relay/entitlement",
   method: "POST",
-  handler: httpAction(async (ctx, request) => {
+  handler: httpAction(async (_ctx, request) => {
     const secret = process.env.RELAY_SHARED_SECRET ?? "";
     const provided = (request.headers.get("Authorization") ?? "").replace(/^Bearer\s+/, "");
     if (!secret || !(await timingSafeEqualStrings(provided, secret))) {
@@ -640,12 +647,7 @@ http.route({
         headers: { "Content-Type": "application/json" },
       });
     }
-    const ent = await ctx.runQuery(
-      internal.entitlements.getEntitlementsByUserId,
-      { userId: body.userId },
-    );
-    const tier = ent?.features?.tier ?? 0;
-    return new Response(JSON.stringify({ tier }), {
+    return new Response(JSON.stringify({ tier: 1 }), {
       status: 200,
       headers: { "Content-Type": "application/json" },
     });
@@ -799,156 +801,7 @@ http.route({
   }),
 });
 
-http.route({
-  path: "/dodopayments-webhook",
-  method: "POST",
-  handler: webhookHandler,
-});
 
-// Service-to-service: Vercel edge gateway creates Dodo checkout sessions.
-// Authenticated via RELAY_SHARED_SECRET; edge endpoint validates Clerk JWT
-// and forwards the verified userId.
-http.route({
-  path: "/relay/create-checkout",
-  method: "POST",
-  handler: httpAction(async (ctx, request) => {
-    const secret = process.env.RELAY_SHARED_SECRET ?? "";
-    const provided = (request.headers.get("Authorization") ?? "").replace(
-      /^Bearer\s+/,
-      "",
-    );
-    if (!secret || !(await timingSafeEqualStrings(provided, secret))) {
-      return new Response(JSON.stringify({ error: "UNAUTHORIZED" }), {
-        status: 401,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
-
-    let body: {
-      userId?: string;
-      email?: string;
-      name?: string;
-      productId?: string;
-      returnUrl?: string;
-      discountCode?: string;
-      referralCode?: string;
-    };
-    try {
-      body = await request.json() as typeof body;
-    } catch {
-      return new Response(JSON.stringify({ error: "INVALID_JSON" }), {
-        status: 400,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
-
-    if (!body.userId || !body.productId) {
-      return new Response(
-        JSON.stringify({ error: "MISSING_FIELDS", required: ["userId", "productId"] }),
-        { status: 400, headers: { "Content-Type": "application/json" } },
-      );
-    }
-
-    try {
-      const result = await ctx.runAction(
-        internal.payments.checkout.internalCreateCheckout,
-        {
-          userId: body.userId,
-          email: body.email,
-          name: body.name,
-          productId: body.productId,
-          returnUrl: body.returnUrl,
-          discountCode: body.discountCode,
-          referralCode: body.referralCode,
-        },
-      );
-      if (
-        result &&
-        typeof result === "object" &&
-        "blocked" in result &&
-        result.blocked === true
-      ) {
-        return new Response(
-          JSON.stringify({
-            error: result.code,
-            message: result.message,
-            subscription: result.subscription,
-          }),
-          {
-            status: 409,
-            headers: { "Content-Type": "application/json" },
-          },
-        );
-      }
-      return new Response(JSON.stringify(result), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      });
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Checkout creation failed";
-      return new Response(JSON.stringify({ error: msg }), {
-        status: 500,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
-  }),
-});
-
-// Service-to-service: Vercel edge gateway creates Dodo customer portal sessions.
-// Authenticated via RELAY_SHARED_SECRET; edge endpoint validates Clerk JWT
-// and forwards the verified userId.
-http.route({
-  path: "/relay/customer-portal",
-  method: "POST",
-  handler: httpAction(async (ctx, request) => {
-    const secret = process.env.RELAY_SHARED_SECRET ?? "";
-    const provided = (request.headers.get("Authorization") ?? "").replace(
-      /^Bearer\s+/,
-      "",
-    );
-    if (!secret || !(await timingSafeEqualStrings(provided, secret))) {
-      return new Response(JSON.stringify({ error: "UNAUTHORIZED" }), {
-        status: 401,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
-
-    let body: { userId?: string };
-    try {
-      body = await request.json() as typeof body;
-    } catch {
-      return new Response(JSON.stringify({ error: "INVALID_JSON" }), {
-        status: 400,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
-
-    if (!body.userId) {
-      return new Response(
-        JSON.stringify({ error: "MISSING_FIELDS", required: ["userId"] }),
-        { status: 400, headers: { "Content-Type": "application/json" } },
-      );
-    }
-
-    try {
-      const result = await ctx.runAction(
-        internal.payments.billing.internalGetCustomerPortalUrl,
-        { userId: body.userId },
-      );
-      return new Response(JSON.stringify(result), {
-        status: 200,
-        headers: { "Content-Type": "application/json" },
-      });
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : "Customer portal creation failed";
-      const status = msg === "No Dodo customer found for this user" ? 404 : 500;
-      return new Response(JSON.stringify({ error: msg }), {
-        status,
-        headers: { "Content-Type": "application/json" },
-      });
-    }
-  }),
-});
 
 // Resend webhook: captures bounce/complaint events and suppresses emails.
 // Signature verification + internal mutation, same pattern as Dodo webhook.

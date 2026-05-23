@@ -13,11 +13,11 @@
 	},
 	"overrides": [
 		{
-			"includes": ["src/generated/**"],
+			"includes": ["frontend/src/generated/**"],
 			"linter": { "enabled": false }
 		},
 		{
-			"includes": ["public/**"],
+			"includes": ["frontend/public/**"],
 			"linter": { "enabled": false }
 		},
 		{

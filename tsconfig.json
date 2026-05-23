@@ -20,9 +20,9 @@
     "esModuleInterop": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"]
+      "@/*": ["frontend/src/*"]
     }
   },
-  "include": ["src"],
-  "exclude": ["src/workers/ml.worker.ts"]
+  "include": ["frontend/src"],
+  "exclude": ["frontend/src/workers/ml.worker.ts"]
 }

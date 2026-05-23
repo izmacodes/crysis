@@ -5,7 +5,7 @@ import { mkdir, readFile, writeFile } from 'fs/promises';
 import { brotliCompress } from 'zlib';
 import { promisify } from 'util';
 import pkg from './package.json';
-import { VARIANT_META, type VariantMeta } from './src/config/variant-meta';
+import { VARIANT_META, type VariantMeta } from './frontend/src/config/variant-meta';
 
 // Env-dependent constants moved inside defineConfig function
 
@@ -196,55 +196,55 @@ function sebufApiPlugin(): Plugin {
       naturalServerMod, naturalHandlerMod,
       resilienceServerMod, resilienceHandlerMod,
     ] = await Promise.all([
-        import('./server/router'),
-        import('./server/cors'),
-        import('./server/error-mapper'),
-        import('./src/generated/server/worldmonitor/seismology/v1/service_server'),
-        import('./server/worldmonitor/seismology/v1/handler'),
-        import('./src/generated/server/worldmonitor/wildfire/v1/service_server'),
-        import('./server/worldmonitor/wildfire/v1/handler'),
-        import('./src/generated/server/worldmonitor/climate/v1/service_server'),
-        import('./server/worldmonitor/climate/v1/handler'),
-        import('./src/generated/server/worldmonitor/prediction/v1/service_server'),
-        import('./server/worldmonitor/prediction/v1/handler'),
-        import('./src/generated/server/worldmonitor/displacement/v1/service_server'),
-        import('./server/worldmonitor/displacement/v1/handler'),
-        import('./src/generated/server/worldmonitor/aviation/v1/service_server'),
-        import('./server/worldmonitor/aviation/v1/handler'),
-        import('./src/generated/server/worldmonitor/research/v1/service_server'),
-        import('./server/worldmonitor/research/v1/handler'),
-        import('./src/generated/server/worldmonitor/unrest/v1/service_server'),
-        import('./server/worldmonitor/unrest/v1/handler'),
-        import('./src/generated/server/worldmonitor/conflict/v1/service_server'),
-        import('./server/worldmonitor/conflict/v1/handler'),
-        import('./src/generated/server/worldmonitor/maritime/v1/service_server'),
-        import('./server/worldmonitor/maritime/v1/handler'),
-        import('./src/generated/server/worldmonitor/cyber/v1/service_server'),
-        import('./server/worldmonitor/cyber/v1/handler'),
-        import('./src/generated/server/worldmonitor/economic/v1/service_server'),
-        import('./server/worldmonitor/economic/v1/handler'),
-        import('./src/generated/server/worldmonitor/infrastructure/v1/service_server'),
-        import('./server/worldmonitor/infrastructure/v1/handler'),
-        import('./src/generated/server/worldmonitor/market/v1/service_server'),
-        import('./server/worldmonitor/market/v1/handler'),
-        import('./src/generated/server/worldmonitor/news/v1/service_server'),
-        import('./server/worldmonitor/news/v1/handler'),
-        import('./src/generated/server/worldmonitor/intelligence/v1/service_server'),
-        import('./server/worldmonitor/intelligence/v1/handler'),
-        import('./src/generated/server/worldmonitor/military/v1/service_server'),
-        import('./server/worldmonitor/military/v1/handler'),
-        import('./src/generated/server/worldmonitor/positive_events/v1/service_server'),
-        import('./server/worldmonitor/positive-events/v1/handler'),
-        import('./src/generated/server/worldmonitor/giving/v1/service_server'),
-        import('./server/worldmonitor/giving/v1/handler'),
-        import('./src/generated/server/worldmonitor/trade/v1/service_server'),
-        import('./server/worldmonitor/trade/v1/handler'),
-        import('./src/generated/server/worldmonitor/supply_chain/v1/service_server'),
-        import('./server/worldmonitor/supply-chain/v1/handler'),
-        import('./src/generated/server/worldmonitor/natural/v1/service_server'),
-        import('./server/worldmonitor/natural/v1/handler'),
-        import('./src/generated/server/worldmonitor/resilience/v1/service_server'),
-        import('./server/worldmonitor/resilience/v1/handler'),
+      import('./backend/server/router'),
+      import('./backend/server/cors'),
+      import('./backend/server/error-mapper'),
+      import('./frontend/src/generated/server/worldmonitor/seismology/v1/service_server'),
+      import('./backend/server/worldmonitor/seismology/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/wildfire/v1/service_server'),
+      import('./backend/server/worldmonitor/wildfire/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/climate/v1/service_server'),
+      import('./backend/server/worldmonitor/climate/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/prediction/v1/service_server'),
+      import('./backend/server/worldmonitor/prediction/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/displacement/v1/service_server'),
+      import('./backend/server/worldmonitor/displacement/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/aviation/v1/service_server'),
+      import('./backend/server/worldmonitor/aviation/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/research/v1/service_server'),
+      import('./backend/server/worldmonitor/research/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/unrest/v1/service_server'),
+      import('./backend/server/worldmonitor/unrest/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/conflict/v1/service_server'),
+      import('./backend/server/worldmonitor/conflict/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/maritime/v1/service_server'),
+      import('./backend/server/worldmonitor/maritime/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/cyber/v1/service_server'),
+      import('./backend/server/worldmonitor/cyber/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/economic/v1/service_server'),
+      import('./backend/server/worldmonitor/economic/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/infrastructure/v1/service_server'),
+      import('./backend/server/worldmonitor/infrastructure/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/market/v1/service_server'),
+      import('./backend/server/worldmonitor/market/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/news/v1/service_server'),
+      import('./backend/server/worldmonitor/news/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/intelligence/v1/service_server'),
+      import('./backend/server/worldmonitor/intelligence/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/military/v1/service_server'),
+      import('./backend/server/worldmonitor/military/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/positive_events/v1/service_server'),
+      import('./backend/server/worldmonitor/positive-events/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/giving/v1/service_server'),
+      import('./backend/server/worldmonitor/giving/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/trade/v1/service_server'),
+      import('./backend/server/worldmonitor/trade/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/supply_chain/v1/service_server'),
+      import('./backend/server/worldmonitor/supply-chain/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/natural/v1/service_server'),
+      import('./backend/server/worldmonitor/natural/v1/handler'),
+      import('./frontend/src/generated/server/worldmonitor/resilience/v1/service_server'),
+      import('./backend/server/worldmonitor/resilience/v1/handler'),
       ]);
 
     const serverOptions = { onError: errorMod.mapErrorToResponse };
@@ -282,7 +282,7 @@ function sebufApiPlugin(): Plugin {
     configureServer(server) {
       // Invalidate cached router on HMR updates to server/ files
       server.watcher.on('change', (file) => {
-        if (file.includes('/server/') || file.includes('/src/generated/server/')) {
+        if (file.includes('/backend/server/') || file.includes('/frontend/src/generated/server/')) {
           cachedRouter = null;
         }
       });
@@ -586,7 +586,7 @@ function gpsjamDevPlugin(): Plugin {
         }
 
         try {
-          const data = await readFile(resolve(__dirname, 'scripts/data/gpsjam-latest.json'), 'utf8');
+          const data = await readFile(resolve(__dirname, 'backend/scripts/data/gpsjam-latest.json'), 'utf8');
           res.setHeader('Content-Type', 'application/json');
           res.setHeader('Cache-Control', 'no-cache');
           res.end(data);
@@ -594,7 +594,7 @@ function gpsjamDevPlugin(): Plugin {
           res.statusCode = 503;
           res.setHeader('Content-Type', 'application/json');
           res.setHeader('Cache-Control', 'no-cache');
-          res.end(JSON.stringify({ error: 'No GPS jam data. Run: node scripts/fetch-gpsjam.mjs' }));
+          res.end(JSON.stringify({ error: 'No GPS jam data. Run: node backend/scripts/fetch-gpsjam.mjs' }));
         }
       });
     },
@@ -614,6 +614,7 @@ export default defineConfig(({ mode }) => {
   const activeMeta = VARIANT_META[activeVariant] || VARIANT_META.full;
 
   return {
+    root: 'frontend',
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
     },
@@ -760,12 +761,12 @@ export default defineConfig(({ mode }) => {
     ],
     resolve: {
       alias: {
-        '@': resolve(__dirname, 'src'),
-        child_process: resolve(__dirname, 'src/shims/child-process.ts'),
-        'node:child_process': resolve(__dirname, 'src/shims/child-process.ts'),
+        '@': resolve(__dirname, 'frontend/src'),
+        child_process: resolve(__dirname, 'frontend/src/shims/child-process.ts'),
+        'node:child_process': resolve(__dirname, 'frontend/src/shims/child-process.ts'),
         '@loaders.gl/worker-utils/dist/lib/process-utils/child-process-proxy.js': resolve(
           __dirname,
-          'src/shims/child-process-proxy.ts'
+          'frontend/src/shims/child-process-proxy.ts'
         ),
       },
     },
@@ -791,9 +792,9 @@ export default defineConfig(({ mode }) => {
           warn(warning);
         },
         input: {
-          main: resolve(__dirname, 'index.html'),
-          settings: resolve(__dirname, 'settings.html'),
-          liveChannels: resolve(__dirname, 'live-channels.html'),
+          main: resolve(__dirname, 'frontend/index.html'),
+          settings: resolve(__dirname, 'frontend/settings.html'),
+          liveChannels: resolve(__dirname, 'frontend/live-channels.html'),
         },
         output: {
           manualChunks(id) {

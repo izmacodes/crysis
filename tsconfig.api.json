@@ -3,6 +3,6 @@
   "compilerOptions": {
     "types": ["vite/client"]
   },
-  "include": ["api", "src/generated", "server"],
-  "exclude": ["server/__tests__/**"]
+  "include": ["backend/api", "frontend/src/generated", "backend/server"],
+  "exclude": ["backend/server/__tests__/**"]
 }
